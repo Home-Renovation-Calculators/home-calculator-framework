@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Calculators | HomeEstimateIQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app/components/site-navigation.js"></script>
+  <script defer src="all-calculators.js"></script>
+</head>
+<body>
+  <div class="page-shell all-calculators-page">
+    <header class="site-header" data-site-navigation></header>
+
+    <main>
+      <section class="dashboard-hero all-calculators-hero">
+        <div>
+          <p class="eyebrow">Calculators</p>
+          <h1>Select a calculator and start your estimate.</h1>
+          <p>This page is dedicated to calculator launch only.</p>
+          <div class="all-calculators-hero__cta">
+            <a class="btn btn-primary" href="calculator.html?calculator=bathroom-remodel">Launch Bathroom Calculator</a>
+            <a class="btn btn-secondary" href="index.html">Back to Home</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-card all-calculators-section" id="active-calculators-section">
+        <div class="card-heading">
+          <p class="eyebrow">Active Calculators</p>
+          <h3>Available today</h3>
+        </div>
+        <div class="all-calculators-grid" id="all-calculators-grid"></div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

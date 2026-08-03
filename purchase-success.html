@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchase Complete | HomeEstimateIQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .success-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 34px 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .success-card {
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      background: var(--color-cards);
+      padding: 26px;
+      box-shadow: 0 18px 48px rgba(31, 41, 55, 0.08);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-shell">
+    <header class="site-header" data-site-navigation></header>
+
+    <section class="success-card">
+      <p class="eyebrow">Purchase Complete</p>
+      <h1>Bathroom Remodel Blueprint Unlocked</h1>
+      <p class="hero-text">Your purchase is active and your access token has been set on this browser. You can open your premium report now.</p>
+      <div class="success-actions">
+        <a class="btn btn-primary" href="/premium/report/bathroom_blueprint">Open Premium Blueprint</a>
+        <a class="btn btn-secondary" href="/premium/login">Sign in from another device</a>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="app/components/site-navigation.js"></script>
+</body>
+</html>

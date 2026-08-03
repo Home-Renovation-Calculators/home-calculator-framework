@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details | HomeEstimateIQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app/services/projects-repository-service.js"></script>
+  <script defer src="app/services/contractor-quote-analysis-service.js"></script>
+  <script defer src="app/services/pdf-generation-service.js"></script>
+  <script defer src="app/components/site-navigation.js"></script>
+  <script defer src="project-details.js"></script>
+</head>
+<body>
+  <div class="page-shell project-details-page">
+    <header class="site-header" data-site-navigation></header>
+
+    <main>
+      <section class="dashboard-hero project-details-hero" id="project-hero" hidden>
+        <div>
+          <p class="eyebrow">Project Details</p>
+          <h1 id="project-name">Untitled Project</h1>
+          <div class="project-header-meta" aria-label="Project metadata">
+            <div class="dashboard-pill">
+              <span>Calculator Type</span>
+              <strong id="project-type">Home Project</strong>
+            </div>
+            <div class="dashboard-pill">
+              <span>Status</span>
+              <strong><span class="project-status-badge" id="project-status">Saved</span></strong>
+            </div>
+            <div class="dashboard-pill">
+              <span>Date Created</span>
+              <strong id="project-date-created">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-estimate-summary" aria-label="Estimate Summary">
+          <h3>Estimate Summary</h3>
+          <div class="project-estimate-summary__grid">
+            <article class="project-estimate-item">
+              <span>Low Estimate</span>
+              <strong id="estimate-low">$0</strong>
+            </article>
+            <article class="project-estimate-item">
+              <span>Average Estimate</span>
+              <strong id="estimate-average">$0</strong>
+            </article>
+            <article class="project-estimate-item">
+              <span>High Estimate</span>
+              <strong id="estimate-high">$0</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-card project-details-section" id="project-content" hidden>
+        <div class="card-heading">
+          <p class="eyebrow">Project Details</p>
+          <h3>Everything saved for this project</h3>
+        </div>
+
+        <div class="project-detail-grid">
+          <article class="project-detail-card project-detail-card--breakdown">
+            <h4>Cost Breakdown</h4>
+            <div id="project-cost-breakdown" class="project-cost-breakdown">
+              <div class="breakdown-row">
+                <span>No cost breakdown saved yet.</span>
+                <span>-</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-detail-card project-detail-card--notes">
+            <h4>Notes</h4>
+            <p id="project-notes">No notes saved for this project yet.</p>
+          </article>
+
+          <article class="project-detail-card project-detail-card--quotes">
+            <h4>Compare Contractor Quotes</h4>
+            <div class="project-quote-layout">
+              <form id="project-quote-form" class="project-quote-form">
+                <div class="field-row">
+                  <label for="project-contractor-name">Contractor Name</label>
+                  <input id="project-contractor-name" type="text" placeholder="Enter contractor name" />
+                </div>
+                <div class="field-row">
+                  <label for="project-quote-amount">Quote Amount</label>
+                  <input id="project-quote-amount" type="number" min="0" placeholder="e.g. 24500" />
+                </div>
+                <div class="field-row">
+                  <label for="project-quote-date">Date Received</label>
+                  <input id="project-quote-date" type="date" />
+                </div>
+                <div class="field-row">
+                  <label for="project-quote-notes">Optional Notes</label>
+                  <input id="project-quote-notes" type="text" placeholder="Scope notes or clarifications" />
+                </div>
+                <div class="field-row quote-actions">
+                  <button type="submit" class="btn btn-primary">Add Quote</button>
+                </div>
+              </form>
+
+              <div class="project-quote-results">
+                <div class="quote-table-wrap" role="region" aria-label="Project contractor quote comparison table">
+                  <table class="quote-table">
+                    <thead>
+                      <tr>
+                        <th>Contractor</th>
+                        <th>Quote</th>
+                        <th>Difference from Average Estimate</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="project-quote-table-body">
+                      <tr>
+                        <td colspan="5" class="quote-table-empty">No contractor quotes saved for this project yet.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="quote-status-note" id="project-quote-recommendation">Add a quote to generate a recommendation.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="dashboard-card project-details-section" id="project-actions" hidden>
+        <div class="card-heading">
+          <p class="eyebrow">Actions</p>
+          <h3>Manage this project</h3>
+        </div>
+
+        <div class="project-action-grid">
+          <a class="btn btn-primary" id="edit-estimate-action" href="all-calculators.html">Edit Estimate</a>
+          <button type="button" class="btn btn-secondary" id="download-pdf-action">Download PDF</button>
+          <button type="button" class="btn btn-secondary" id="print-action">Print</button>
+          <button type="button" class="btn btn-danger" id="delete-project-action">Delete Project</button>
+        </div>
+      </section>
+
+      <section class="dashboard-card project-details-section" id="project-empty-state" hidden>
+        <div class="empty-state">
+          <p>No saved project found for this view yet.</p>
+          <a class="btn btn-primary" href="calculator.html?calculator=bathroom-remodel">Start New Estimate</a>
+          <a class="btn btn-secondary" href="dashboard.html">Back to Dashboard</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

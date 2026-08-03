@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Estimate Works | Advista Home Remodeling Software</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="estimate-process.css" />
+  <script defer src="app/config/calculator-definitions.js"></script>
+  <script defer src="app/components/site-navigation.js"></script>
+  <script defer src="estimate-process.js"></script>
+</head>
+<body>
+  <div class="page-shell estimate-process-page">
+    <header class="site-header" data-site-navigation></header>
+
+    <main class="process-main" id="process-content">
+      <section class="process-hero">
+        <p class="eyebrow">Estimate Methodology</p>
+        <h1 id="process-title">How your estimate is built</h1>
+        <p id="process-subtitle" class="process-subtitle">A clear view into the inputs, pricing assumptions, and output logic behind your project estimate.</p>
+      </section>
+
+      <section class="process-flow" aria-label="Estimate workflow">
+        <article class="flow-step">
+          <span class="flow-step__number">1</span>
+          <h2>Capture Project Scope</h2>
+          <p>Collect your selections for project size, finishes, complexity, and timeline.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step__number">2</span>
+          <h2>Apply Regional Context</h2>
+          <p>Use state and ZIP inputs to adjust labor and market assumptions for your area.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step__number">3</span>
+          <h2>Map to Pricing Templates</h2>
+          <p>Match your selections to category templates used for material and labor planning.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step__number">4</span>
+          <h2>Adjust for Complexity</h2>
+          <p>Account for system, installation, and condition factors that can increase effort.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step__number">5</span>
+          <h2>Build Category Breakdown</h2>
+          <p>Assemble costs by category so you can see exactly where budget is allocated.</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step__number">6</span>
+          <h2>Produce Final Range</h2>
+          <p>Generate your total estimate and range, ready to compare with contractor quotes.</p>
+        </article>
+      </section>
+
+      <section class="process-details" aria-label="Estimate assumptions and notes">
+        <article class="process-panel">
+          <h3>What this includes</h3>
+          <ul id="process-sections-list"></ul>
+        </article>
+        <article class="process-panel">
+          <h3>How to use this output</h3>
+          <ul>
+            <li>Compare bids against the total and category-level breakdown.</li>
+            <li>Use the range to plan contingency and financing conversations.</li>
+            <li>Document assumptions before finalizing scope with contractors.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="process-actions">
+        <a class="btn btn-primary" id="process-return-link" href="cost-calculator.html">Return to estimate</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Advista Home Remodeling Software - Transparent planning for confident renovation decisions.</p>
+    </footer>
+  </div>
+</body>
+</html>

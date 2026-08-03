@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Projects | HomeEstimateIQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app/components/site-navigation.js"></script>
+</head>
+<body>
+  <div class="page-shell dashboard-page">
+    <header class="site-header" data-site-navigation></header>
+
+    <main>
+      <section class="dashboard-hero my-home-hero">
+        <div>
+          <p class="eyebrow">My Projects</p>
+          <h1>Manage your homeowner projects in one place.</h1>
+          <p>Track saved projects, review estimate history, and continue project work.</p>
+          <div class="my-home-hero__cta">
+            <a class="btn btn-primary" href="calculator.html?calculator=bathroom-remodel">Start New Estimate</a>
+            <a class="btn btn-secondary" href="all-calculators.html">Open Calculators</a>
+          </div>
+        </div>
+        <div class="my-home-hero__stats" aria-label="Account summary">
+          <div class="dashboard-pill">
+            <span>Projects</span>
+            <strong id="hero-project-count">0</strong>
+          </div>
+          <div class="dashboard-pill">
+            <span>Saved Estimates</span>
+            <strong id="hero-estimate-count">0</strong>
+          </div>
+          <div class="dashboard-pill">
+            <span>Tools Available</span>
+            <strong>5</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-card my-home-section" id="quick-actions-section">
+        <div class="card-heading">
+          <p class="eyebrow">Quick Actions</p>
+          <h3>Jump right into your next task</h3>
+        </div>
+        <div class="quick-actions-grid" id="quick-actions-grid"></div>
+      </section>
+
+      <section class="dashboard-card my-home-section" id="recent-projects-section">
+        <div class="card-heading">
+          <p class="eyebrow">Recent Projects</p>
+          <h3>Your latest saved work</h3>
+        </div>
+        <div class="recent-projects-grid" id="recent-projects-grid"></div>
+        <div class="empty-state" id="recent-projects-empty" hidden>
+          <p>You haven't saved any projects yet.</p>
+          <a class="btn btn-primary" href="calculator.html?calculator=bathroom-remodel">Start Your First Project</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script defer src="app/services/projects-repository-service.js"></script>
+  <script defer src="app/services/dashboard-storage-service.js"></script>
+  <script defer src="dashboard.js"></script>
+</body>
+</html>

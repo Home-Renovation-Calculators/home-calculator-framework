@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Access Login | HomeEstimateIQ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 34px 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .login-card {
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      background: var(--color-cards);
+      padding: 24px;
+      box-shadow: 0 16px 42px rgba(31, 41, 55, 0.08);
+      display: grid;
+      gap: 12px;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .login-status {
+      min-height: 1.2rem;
+      margin: 0;
+      color: var(--color-danger);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <header class="site-header" data-site-navigation></header>
+
+    <section class="login-card">
+      <p class="eyebrow">Premium Access</p>
+      <h1>Sign In to Open Your Blueprint</h1>
+      <p class="hero-text">Use the same email address you used during purchase.</p>
+
+      <form id="premium-login-form" class="login-form">
+        <label for="premium-email">Purchase email</label>
+        <input id="premium-email" type="email" required placeholder="you@example.com" />
+        <button type="submit" class="btn btn-primary">Open My Premium Report</button>
+      </form>
+
+      <p id="login-status" class="login-status" aria-live="polite"></p>
+      <p class="card-description">Need access? <a href="/buy/bathroom-blueprint">Purchase the Bathroom Remodel Blueprint</a>.</p>
+    </section>
+  </div>
+
+  <script defer src="app/components/site-navigation.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("premium-login-form");
+      const emailInput = document.getElementById("premium-email");
+      const status = document.getElementById("login-status");
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        status.textContent = "";
+
+        const email = String(emailInput.value || "").trim();
+        if (!email) {
+          status.textContent = "Please enter a valid email.";
+          return;
+        }
+
+        try {
+          const response = await fetch("/api/premium/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email,
+              productKey: "bathroom_blueprint"
+            })
+          });
+
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || "Login failed.");
+          }
+
+          window.location.href = result.redirectUrl || "/premium/report/bathroom_blueprint";
+        } catch (error) {
+          status.textContent = error.message || "Could not verify access.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

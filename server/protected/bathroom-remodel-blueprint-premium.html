@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAdvistra Remodeling Advisor | Bathroom Remodel Blueprint</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body.blueprint-report-page {
+      background: radial-gradient(circle at top left, rgba(63, 143, 107, 0.12), transparent 34%),
+                  radial-gradient(circle at bottom right, rgba(63, 143, 107, 0.08), transparent 25%),
+                  var(--color-background);
+      color: var(--color-text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: var(--font-size-body, 1rem);
+      line-height: var(--line-height-body, 1.6);
+    }
+
+    .blueprint-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px;
+      display: grid;
+      gap: 34px;
+    }
+
+    .blueprint-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+      background: var(--color-cards);
+      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.05);
+    }
+
+    .blueprint-toolbar p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--color-text-secondary);
+    }
+
+    .blueprint-sheet {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      background: var(--color-cards);
+      border: 1px solid var(--color-border);
+      border-radius: 22px;
+      box-shadow: 0 26px 60px rgba(31, 41, 55, 0.09);
+      padding: 0.62in;
+      display: grid;
+      align-content: start;
+      gap: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blueprint-sheet > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .blueprint-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(63, 143, 107, 0.04) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .blueprint-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 16px;
+      margin-bottom: 2px;
+    }
+
+    .blueprint-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .header-page-logo {
+      display: block;
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      margin-left: auto;
+      margin-bottom: 8px;
+    }
+
+    .blueprint-brand p {
+      margin: 0;
+    }
+
+    .blueprint-meta {
+      text-align: right;
+      color: var(--color-text-secondary);
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+
+    .blueprint-page-title {
+      margin: 0;
+      font-size: var(--font-size-heading-xl, 2.38rem);
+      line-height: var(--line-height-heading-xl, 1.08);
+      color: #0b2147;
+      letter-spacing: -0.01em;
+      max-width: 12ch;
+    }
+
+    .blueprint-subtitle {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      max-width: 64ch;
+      font-size: 1rem;
+    }
+
+    .homeowner-question {
+      margin: 0;
+      padding: 0.62rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(63, 143, 107, 0.26);
+      background: rgba(63, 143, 107, 0.08);
+      color: #133152;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    .homeowner-question strong {
+      color: var(--color-primary);
+    }
+
+    .blueprint-section-title {
+      margin: 0;
+      font-size: var(--font-size-heading-lg, 1.68rem);
+      line-height: var(--line-height-heading-lg, 1.2);
+      color: #112440;
+    }
+
+    .report-card {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background: var(--color-cards);
+      box-shadow: 0 8px 22px rgba(31, 41, 55, 0.06);
+    }
+
+    .metric-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+      width: fit-content;
+      white-space: nowrap;
+    }
+
+    .risk-badge--safe {
+      background: rgba(46, 125, 50, 0.14);
+      color: #1f5c25;
+      border: 1px solid rgba(46, 125, 50, 0.3);
+    }
+
+    .risk-badge--caution {
+      background: rgba(212, 160, 23, 0.18);
+      color: #8a6400;
+      border: 1px solid rgba(178, 131, 22, 0.34);
+    }
+
+    .risk-badge--urgent {
+      background: rgba(180, 35, 24, 0.12);
+      color: #8f2118;
+      border: 1px solid rgba(180, 35, 24, 0.32);
+    }
+
+    .table-section {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background: var(--color-cards);
+      overflow-x: auto;
+      overflow-y: visible;
+      box-shadow: 0 8px 20px rgba(31, 41, 55, 0.05);
+    }
+
+    .plain-english-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .icon-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-title svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: var(--color-primary);
+    }
+
+    .blueprint-grid-2,
+    .blueprint-grid-3,
+    .blueprint-grid-4 {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .blueprint-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .table-priority-layout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    }
+
+    .blueprint-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .blueprint-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .blueprint-grid-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .summary-card,
+    .blueprint-kpi {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background: var(--color-cards);
+      padding: 14px;
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .summary-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(243, 247, 245, 0.98));
+    }
+
+    .summary-label,
+    .blueprint-kpi span {
+      color: var(--color-text-secondary);
+      font-size: 0.77rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .summary-value,
+    .blueprint-kpi strong {
+      font-size: 1.45rem;
+      color: var(--color-text);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+    }
+
+    .summary-value .dynamic-field,
+    .score-number .dynamic-field {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .summary-card p,
+    .blueprint-kpi em {
+      margin: 0;
+      font-style: normal;
+      color: var(--color-text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .progress-row {
+      display: grid;
+      gap: 7px;
+    }
+
+    .progress-row header {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--color-text-secondary);
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--color-primary), #246548);
+    }
+
+    .progress-fill.warning {
+      background: linear-gradient(90deg, #b28316, var(--color-warning));
+    }
+
+    .progress-fill.success {
+      background: linear-gradient(90deg, #2e7d32, #1f5c25);
+    }
+
+    .blueprint-callout {
+      border: 1px solid rgba(63, 143, 107, 0.26);
+      border-radius: 16px;
+      background: rgba(63, 143, 107, 0.1);
+      padding: 16px 18px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 8px;
+    }
+
+    .consulting-bottom-line {
+      border: 1px solid #d8e4ef;
+      border-left-width: 6px;
+      border-radius: 14px;
+      background: #f7fbff;
+      padding: 16px 18px;
+      display: grid;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 22px rgba(15, 41, 71, 0.08);
+    }
+
+    .consulting-bottom-line h3 {
+      margin: 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #274c77;
+    }
+
+    .consulting-bottom-line p {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.56;
+      color: #102a43;
+      font-weight: 600;
+    }
+
+    .consulting-bottom-line.signal-recommendation {
+      border-left-color: #2e7d32;
+      background: rgba(46, 125, 50, 0.09);
+    }
+
+    .consulting-bottom-line.signal-caution {
+      border-left-color: #b28316;
+      background: rgba(212, 160, 23, 0.14);
+    }
+
+    .consulting-bottom-line.signal-risk {
+      border-left-color: #b42318;
+      background: rgba(180, 35, 24, 0.08);
+    }
+
+    .expert-insight {
+      border: 1px dashed rgba(17, 36, 64, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f375a;
+      font-size: 0.87rem;
+      line-height: 1.62;
+      position: relative;
+      z-index: 1;
+    }
+
+    .expert-insight strong {
+      color: #0f2947;
+      letter-spacing: 0.02em;
+    }
+
+    .blueprint-callout h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--color-primary);
+    }
+
+    .blueprint-callout p {
+      margin: 0;
+      color: var(--color-text);
+      line-height: 1.68;
+      font-size: 0.93rem;
+    }
+
+    .report-section {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background: var(--color-cards);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 20px rgba(31, 41, 55, 0.05);
+    }
+
+    .report-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      background: linear-gradient(90deg, rgba(63, 143, 107, 0.92), rgba(63, 143, 107, 0.15));
+      pointer-events: none;
+    }
+
+    .report-section__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .report-section__header h3 {
+      margin: 0;
+      font-size: var(--font-size-heading-md, 1.12rem);
+      line-height: var(--line-height-heading-md, 1.3);
+      color: #112440;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid rgba(63, 143, 107, 0.3);
+      background: rgba(63, 143, 107, 0.12);
+      color: var(--color-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .blueprint-note {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-small, 0.86rem);
+      line-height: var(--line-height-small, 1.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    .dynamic-field {
+      display: inline;
+      font-family: inherit;
+      font-size: 0.96em;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 6px;
+      padding: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .dynamic-block {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+    }
+
+    .score-card p .dynamic-field,
+    .blueprint-callout p .dynamic-field,
+    .blueprint-note .dynamic-field,
+    .blueprint-list .dynamic-field,
+    .blueprint-checklist .dynamic-field,
+    .blueprint-table .dynamic-field {
+      display: inline;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    .blueprint-list {
+      margin: 0;
+      padding-left: 1.05rem;
+      color: var(--color-text-secondary);
+      display: grid;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+      font-size: 0.92rem;
+    }
+
+    .blueprint-list li {
+      line-height: 1.55;
+      padding: 8px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      background: #f9fcfa;
+    }
+
+    .blueprint-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      color: var(--color-text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .blueprint-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.53;
+      padding: 8px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      background: #f9fcfa;
+    }
+
+    .blueprint-checklist li::before {
+      content: "�";
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .blueprint-table-wrap {
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow-x: auto;
+      overflow-y: visible;
+      background: var(--color-cards);
+      position: relative;
+      z-index: 1;
+    }
+
+    .blueprint-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+
+    .blueprint-table th,
+    .blueprint-table td {
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+      white-space: normal;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .blueprint-table td {
+      overflow-wrap: break-word;
+    }
+
+    .blueprint-table th {
+      background: #f4f8f6;
+      color: var(--color-text-secondary);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .blueprint-table tbody tr {
+      background: #ffffff;
+    }
+
+    .blueprint-table tbody tr:nth-child(even) {
+      background: #f8fbf9;
+    }
+
+    .blueprint-table tbody td {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .blueprint-table tbody td:first-child {
+      font-weight: 700;
+      color: #17375e;
+    }
+
+    .blueprint-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bar-item {
+      display: grid;
+      gap: 5px;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      background: var(--color-cards);
+      min-width: 0;
+    }
+
+    #am-i-overpaying .report-section > .blueprint-grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    #am-i-overpaying .summary-value {
+      white-space: normal;
+      font-size: 1.24rem;
+      line-height: 1.3;
+    }
+
+    #am-i-overpaying .summary-value .dynamic-field {
+      white-space: nowrap;
+    }
+
+    .bar-item header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--color-text-secondary);
+    }
+
+    .bar-item strong {
+      color: var(--color-text);
+    }
+
+    .budget-chart {
+      width: 182px;
+      height: 182px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(
+        #3f8f6b 0 38%,
+        #246548 38% 62%,
+        #7fb69b 62% 78%,
+        #d4a017 78% 89%,
+        #64748b 89% 100%
+      );
+      border: 10px solid #ffffff;
+      box-shadow: inset 0 0 0 1px var(--color-border), 0 12px 24px rgba(31, 41, 55, 0.08);
+      position: relative;
+    }
+
+    .budget-chart.is-enhanced {
+      width: 210px;
+      height: 210px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .budget-chart.is-enhanced::after {
+      display: none;
+    }
+
+    .budget-chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: #e7eef4;
+      stroke-width: 13;
+    }
+
+    .donut-segment {
+      fill: none;
+      stroke-width: 13;
+      stroke-linecap: butt;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .donut-center-label {
+      fill: #1f375a;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .donut-center-value {
+      fill: #0f2947;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .budget-chart::after {
+      content: "Budget\A Mix";
+      position: absolute;
+      inset: 33px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      white-space: pre;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--color-text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-graphic {
+      display: grid;
+      gap: 8px;
+    }
+
+    .timeline-stage {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .timeline-week {
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-band {
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: linear-gradient(120deg, rgba(63, 143, 107, 0.1), rgba(255, 255, 255, 0.95));
+      color: var(--color-text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      background: var(--color-primary);
+      vertical-align: middle;
+    }
+
+    .score-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--color-border);
+      background: var(--color-cards);
+    }
+
+    .score-card h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: #112440;
+    }
+
+    .score-card p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 0.88rem;
+      line-height: 1.62;
+    }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+
+    .premium-visual-block {
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.99), rgba(244, 249, 246, 0.96));
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .premium-visual-title {
+      margin: 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+
+    .confidence-meter {
+      width: 100%;
+      max-width: 270px;
+      margin: 0 auto;
+      display: grid;
+      gap: 6px;
+    }
+
+    .confidence-meter svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .confidence-meter-value {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+
+    .risk-gauge {
+      width: 100%;
+      max-width: 250px;
+      margin: 0 auto;
+      display: grid;
+      gap: 6px;
+    }
+
+    .risk-gauge svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .risk-gauge-value {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--color-text-secondary);
+      font-weight: 700;
+    }
+
+    .waterfall-bars {
+      display: grid;
+      gap: 8px;
+    }
+
+    .waterfall-step {
+      display: grid;
+      grid-template-columns: 1fr 74px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+    }
+
+    .waterfall-step span:first-child {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(63, 143, 107, 0.9), rgba(36, 101, 72, 0.86));
+      width: var(--step-width, 50%);
+    }
+
+    .waterfall-step strong {
+      text-align: right;
+      color: #112440;
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+    }
+
+    .radar-card {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .radar-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sheet-cover-block {
+      display: grid;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid var(--color-border);
+      background: linear-gradient(140deg, rgba(63, 143, 107, 0.12), rgba(255, 255, 255, 0.95));
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover-insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cover-insight-card {
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.93);
+      padding: 12px;
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .cover-insight-card .summary-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+    }
+
+    .cover-insight-card .summary-value {
+      font-size: 1.22rem;
+      line-height: 1.2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .cover-insight-card .summary-value .dynamic-field {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .cover-insight-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--color-text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .blueprint-sheet-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--color-border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--color-text-secondary);
+      font-size: 0.79rem;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.01em;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .blueprint-page-break {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .no-print {
+      display: block;
+    }
+
+    @media (max-width: 1040px) {
+      .blueprint-shell {
+        padding: 12px;
+      }
+
+      #protect-before-sign .summary-card .summary-value {
+        font-size: 1.1rem;
+        line-height: 1.28;
+      }
+
+      .blueprint-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .blueprint-grid-2,
+      .blueprint-grid-3,
+      .blueprint-grid-4,
+      .blueprint-grid-5 {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-insight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .blueprint-table {
+        border-spacing: 0 8px;
+      }
+
+      .blueprint-meta {
+        text-align: left;
+      }
+
+      .blueprint-toolbar {
+        display: none;
+      }
+
+      .budget-chart {
+        width: 150px;
+        height: 150px;
+      }
+
+      .budget-chart::after {
+        inset: 24px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.38in;
+      }
+
+      body.blueprint-report-page {
+        background: #ffffff !important;
+      }
+
+      body.blueprint-report-page * {
+        text-shadow: none !important;
+        box-shadow: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .blueprint-shell {
+        max-width: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .blueprint-sheet {
+        width: auto;
+        margin: 0;
+        min-height: auto;
+        overflow: visible;
+        gap: 12px;
+        border-radius: 0;
+        border: 1px solid var(--color-border) !important;
+        padding: 0.2in;
+        background: #ffffff !important;
+      }
+
+      body.blueprint-report-page {
+        font-size: 11px;
+      }
+
+      .blueprint-page-title {
+        font-size: 1.9rem;
+      }
+
+      .blueprint-section-title {
+        font-size: 1.22rem;
+      }
+
+      .blueprint-subtitle,
+      .blueprint-note,
+      .blueprint-list li,
+      .blueprint-checklist li,
+      .blueprint-callout p,
+      .report-section p {
+        line-height: 1.35;
+      }
+
+      .blueprint-grid-2,
+      .blueprint-grid-3,
+      .blueprint-grid-4,
+      .blueprint-grid-5,
+      .bar-list,
+      .progress-row {
+        gap: 6px;
+      }
+
+      .report-section,
+      .summary-card,
+      .score-card,
+      .blueprint-callout,
+      .bar-item,
+      .sheet-cover-block,
+      .cover-insight-card {
+        padding: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .blueprint-sheet::before {
+        display: none;
+      }
+
+      .sheet-cover-block,
+      .summary-card,
+      .report-section,
+      .blueprint-kpi,
+      .blueprint-table-wrap,
+      .blueprint-callout,
+      .consulting-bottom-line,
+      .score-card,
+      .bar-item,
+      .timeline-band,
+      .progress-track {
+        background: #ffffff !important;
+      }
+
+      .blueprint-page-break {
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .auto-print-extra,
+      .expert-insight,
+      .consulting-bottom-line,
+      .auto-next-step-callout,
+      .print-redundant {
+        display: none !important;
+      }
+
+      .table-priority-layout {
+        grid-template-columns: 1fr !important;
+      }
+
+      .blueprint-table-wrap {
+        overflow: visible !important;
+      }
+
+      .premium-visual-block {
+        break-inside: avoid;
+      }
+
+      .report-section__header,
+      .blueprint-section-title,
+      .blueprint-callout h3,
+      .score-card h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .blueprint-list li,
+      .blueprint-checklist li,
+      .blueprint-table tr,
+      .blueprint-table td,
+      .blueprint-table th,
+      p,
+      h2,
+      h3,
+      h4 {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      p,
+      li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      .table-section,
+      .blueprint-table-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .blueprint-table {
+        font-size: 0.78rem;
+      }
+
+      .blueprint-table th,
+      .blueprint-table td {
+        padding: 4px 5px;
+      }
+    }
+  </style>
+</head>
+<body class="blueprint-report-page">
+  <main class="blueprint-shell">
+    <div class="blueprint-toolbar no-print">
+      <p>MyAdvistra Remodeling Advisor: personalized homeowner decision report designed to reduce risk, prevent overpaying, and improve contractor outcomes.</p>
+      <button class="btn btn-secondary" type="button" onclick="window.print()">Print Blueprint</button>
+    </div>
+
+    <section class="blueprint-sheet blueprint-page-break" id="cover-page">
+      <header class="blueprint-header">
+        <div class="blueprint-brand">
+          <img class="brand-logo" src="assets/images/Advistra-logo.png" alt="Advistra" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span class="brand-mark" aria-hidden="true" style="display:none;">MA</span>
+          <div>
+            <p class="brand-name">MyAdvistra Remodeling Advisor</p>
+            <p class="brand-tag">Bathroom Remodel Blueprint</p>
+          </div>
+        </div>
+        <div class="blueprint-meta">
+          Prepared for: <span class="dynamic-field" data-field="homeownerNames">{{homeownerNames}}</span><br />
+          Property: <span class="dynamic-field" data-field="propertyAddress">{{propertyAddress}}</span><br />
+          Date: <span class="dynamic-field" data-field="reportDate">{{reportDate}}</span>
+        </div>
+      </header>
+
+      <div class="sheet-cover-block">
+        <p class="eyebrow">Premium Homeowner Decision Report</p>
+        <h1 class="blueprint-page-title">Bathroom Remodel Blueprint - Premium Homeowner Decision Report</h1>
+        <p class="blueprint-subtitle">Use this as your contractor-meeting playbook: where to push, where to protect quality, and where scope drift quietly drains cash.</p>
+        <p class="homeowner-question"><strong>Core decision:</strong> Will this plan keep your remodel near $<span class="dynamic-field" data-field="projectCost">{{projectCost}}</span> without sacrificing waterproofing quality or resale credibility?</p>
+        <div class="cover-insight-grid metric-grid">
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Overall Remodel Readiness</span>
+            <strong class="summary-value"><span class="dynamic-field" data-field="overallReadinessPercent">{{overallReadinessPercent}}</span>%</strong>
+            <p>Scope, budget, and schedule controls are mostly in place.</p>
+          </article>
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Planned Cost</span>
+            <strong class="summary-value">$<span class="dynamic-field" data-field="projectCost">{{projectCost}}</span></strong>
+            <p>Current budget target for this remodel scope.</p>
+          </article>
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Market Range</span>
+            <strong class="summary-value">$<span class="dynamic-field" data-field="marketRangeLow">{{marketRangeLow}}</span> - $<span class="dynamic-field" data-field="marketRangeHigh">{{marketRangeHigh}}</span></strong>
+            <p><span class="dynamic-field" data-field="marketPricingStatus">{{marketPricingStatus}}</span></p>
+          </article>
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Estimated Savings Opportunity</span>
+            <strong class="summary-value"><span class="dynamic-field" data-field="savingsOpportunities">{{savingsOpportunities}}</span></strong>
+            <p>Recoverable budget without downgrading durability priorities.</p>
+          </article>
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Biggest Risk</span>
+            <strong class="summary-value"><span class="dynamic-field" data-field="biggestRisk">{{biggestRisk}}</span></strong>
+            <span class="risk-badge risk-badge--urgent risk-badge--danger">High risk</span>
+            <p>Primary cause of overrun if left unresolved before contract.</p>
+          </article>
+          <article class="cover-insight-card report-card">
+            <span class="summary-label">Top Recommendation</span>
+            <strong class="summary-value"><span class="dynamic-field" data-field="topRecommendation">{{topRecommendation}}</span></strong>
+            <span class="risk-badge risk-badge--safe risk-badge--success">Recommended now</span>
+            <p>Highest-value move before final contractor selection.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header">
+            <h3 class="icon-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"></path><path d="M12 4v16"></path></svg>
+              Blueprint Readiness
+            </h3>
+            <span class="pill">Overall <span class="dynamic-field" data-field="overallReadinessPercent">{{overallReadinessPercent}}</span>%</span>
+          </div>
+          <div class="progress-row">
+            <header><span>Scope clarity</span><span><span class="dynamic-field" data-field="scopeClarityPercent">{{scopeClarityPercent}}</span>%</span></header>
+            <div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="scopeClarityPercent" data-field="scopeClarityPercent"></div></div>
+          </div>
+          <div class="progress-row">
+            <header><span>Budget confidence</span><span><span class="dynamic-field" data-field="budgetConfidencePercent">{{budgetConfidencePercent}}</span>%</span></header>
+            <div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="budgetConfidencePercent" data-field="budgetConfidencePercent"></div></div>
+          </div>
+          <div class="progress-row">
+            <header><span>Schedule readiness</span><span><span class="dynamic-field" data-field="scheduleReadinessPercent">{{scheduleReadinessPercent}}</span>%</span></header>
+            <div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="scheduleReadinessPercent" data-field="scheduleReadinessPercent"></div></div>
+          </div>
+        </article>
+
+        <article class="blueprint-callout">
+          <h3 class="icon-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6c0 5-3.8 9.7-9 10-5.2-.3-9-5-9-10V6l9-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            How this report helps
+          </h3>
+          <p>Use each page to make one decision at a time. If a decision is not documented, treat it as unresolved and do not move to the next milestone until it is closed.</p>
+        </article>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway to bring into every bid meeting</h3>
+        <p>"Show me your waterproofing scope, allowance assumptions, and change-order pricing method in writing before I compare totals."</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>MyAdvistra Remodeling Advisor</span>
+        <span>Page 1 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="executive-summary">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 2</p>
+          <h2 class="blueprint-section-title">Executive Summary</h2>
+        </div>
+        <div class="blueprint-meta">Prepared by: MyAdvistra Remodeling Advisor</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Are we aligned on outcome, budget, and risk controls before we sign with any contractor?</p>
+
+      <div class="blueprint-grid-4">
+        <article class="score-card">
+          <h4>Function score</h4>
+          <div class="score-number"><span class="dynamic-field" data-field="functionScore">{{functionScore}}</span></div>
+          <p><strong>Why:</strong> <span class="dynamic-field" data-field="functionScoreNote">{{functionScoreNote}}</span></p>
+          <p><strong>Action now:</strong> Keep function wins, but require a written waterproofing spec and substrate prep scope.</p>
+        </article>
+        <article class="score-card">
+          <h4>Budget fit</h4>
+          <div class="score-number"><span class="dynamic-field" data-field="budgetFitScore">{{budgetFitScore}}</span></div>
+          <p><strong>Why:</strong> <span class="dynamic-field" data-field="budgetFitScoreNote">{{budgetFitScoreNote}}</span></p>
+          <p><strong>Action now:</strong> Convert every major allowance into a capped or unit-priced line item before signing.</p>
+        </article>
+        <article class="score-card">
+          <h4>Resale support</h4>
+          <div class="score-number"><span class="dynamic-field" data-field="roi">{{roi}}</span></div>
+          <p><strong>Why:</strong> <span class="dynamic-field" data-field="roiNote">{{roiNote}}</span></p>
+          <p><strong>Action now:</strong> Favor durable, low-maintenance finishes in wet zones before style-only upgrades.</p>
+        </article>
+        <article class="score-card">
+          <h4>Complexity risk</h4>
+          <div class="score-number"><span class="dynamic-field" data-field="projectComplexity">{{projectComplexity}}</span></div>
+          <p><strong>Why:</strong> <span class="dynamic-field" data-field="projectComplexityNote">{{projectComplexityNote}}</span></p>
+          <p><strong>Action now:</strong> Add milestone hold points tied to rough-in inspection, waterproofing signoff, and punch-list closure.</p>
+        </article>
+      </div>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section report-card">
+          <div class="report-section__header">
+            <h3 class="icon-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"></path><path d="M12 3v18"></path></svg>
+              Primary goals
+            </h3>
+            <span class="pill">High priority</span>
+          </div>
+          <div class="blueprint-grid-2">
+            <article class="score-card report-card">
+              <h4>Goal 1</h4>
+              <p><strong>Why:</strong> <span class="dynamic-field" data-field="primaryGoal1">{{primaryGoal1}}</span></p>
+              <p><strong>Action now:</strong> Require bids to show how this goal is protected in writing.</p>
+            </article>
+            <article class="score-card report-card">
+              <h4>Goal 2</h4>
+              <p><strong>Why:</strong> <span class="dynamic-field" data-field="primaryGoal2">{{primaryGoal2}}</span></p>
+              <p><strong>Action now:</strong> Assign owner and due date before contractor selection.</p>
+            </article>
+            <article class="score-card report-card">
+              <h4>Goal 3</h4>
+              <p><strong>Why:</strong> <span class="dynamic-field" data-field="primaryGoal3">{{primaryGoal3}}</span></p>
+              <p><strong>Action now:</strong> Confirm budget impact and quality impact side by side.</p>
+            </article>
+            <article class="score-card report-card">
+              <h4>Goal 4</h4>
+              <p><strong>Why:</strong> <span class="dynamic-field" data-field="primaryGoal4">{{primaryGoal4}}</span></p>
+              <p><strong>Action now:</strong> Add this as a non-negotiable check before contract signature.</p>
+            </article>
+          </div>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header">
+            <h3 class="icon-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.6l-8 13.8A1 1 0 0 0 3.2 19h17.6a1 1 0 0 0 .9-1.5l-8-13.8a1 1 0 0 0-1.7 0z"></path></svg>
+              Risk watchlist
+            </h3>
+          </div>
+          <ul class="blueprint-list">
+            <li><span class="dynamic-field" data-field="riskWatch1">{{riskWatch1}}</span></li>
+            <li><span class="dynamic-field" data-field="riskWatch2">{{riskWatch2}}</span></li>
+            <li><span class="dynamic-field" data-field="riskWatch3">{{riskWatch3}}</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Decision alignment matrix</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Decision lane</th><th>Current signal</th><th>Contractor question to ask</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Scope clarity</td><td><span class="dynamic-field" data-field="scopeClarityPercent">{{scopeClarityPercent}}</span>%</td><td>"What exact items are excluded from this price?"</td></tr>
+            <tr><td>Budget fit</td><td><span class="dynamic-field" data-field="budgetFitScore">{{budgetFitScore}}</span></td><td>"Which allowances are most likely to increase after demo?"</td></tr>
+            <tr><td>Complexity control</td><td><span class="dynamic-field" data-field="projectComplexity">{{projectComplexity}}</span></td><td>"Which milestone could delay completion, and what is Plan B?"</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>Executive recommendation</h3>
+        <p><span class="dynamic-field" data-field="executiveRecommendation">{{executiveRecommendation}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>If a contractor cannot clearly explain allowances, exclusions, and change-order timing, your budget is not truly fixed.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Executive Summary</span>
+        <span>Page 2 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="am-i-overpaying">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 3</p>
+          <h2 class="blueprint-section-title">Am I Overpaying?</h2>
+        </div>
+        <div class="blueprint-meta">Compared to similar bathroom remodels in your market</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Is this quote high because of real scope value, or because assumptions are vague and unpriced?</p>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Pricing snapshot</h3></div>
+          <div class="blueprint-grid-3">
+            <article class="summary-card">
+              <span class="summary-label">Your planned cost</span>
+              <strong class="summary-value">$<span class="dynamic-field" data-field="projectCost">{{projectCost}}</span></strong>
+              <p>Current budget target based on selected scope and finish package.</p>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Expected market range</span>
+              <strong class="summary-value">$<span class="dynamic-field" data-field="marketRangeLow">{{marketRangeLow}}</span> - $<span class="dynamic-field" data-field="marketRangeHigh">{{marketRangeHigh}}</span></strong>
+              <p>Modeled from comparable projects with similar quality and complexity.</p>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Difference</span>
+              <strong class="summary-value"><span class="dynamic-field" data-field="marketDifferenceLabel">{{marketDifferenceLabel}}</span></strong>
+              <p><span class="dynamic-field" data-field="pricingVerdict">{{pricingVerdict}}</span></p>
+            </article>
+          </div>
+          <p class="blueprint-note"><strong>Why this pricing gap exists:</strong> <span class="dynamic-field" data-field="pricingWhy">{{pricingWhy}}</span></p>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Confidence and overpaying risk</h3></div>
+          <div class="budget-chart" aria-hidden="true"></div>
+          <ul class="bar-list">
+            <li class="bar-item">
+              <header><span>Pricing confidence</span><strong><span class="dynamic-field" data-field="pricingConfidencePercent">{{pricingConfidencePercent}}</span>%</strong></header>
+              <div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="pricingConfidencePercent" data-field="pricingConfidencePercent"></div></div>
+            </li>
+            <li class="bar-item">
+              <header><span>Allowance uncertainty risk</span><strong><span class="dynamic-field" data-field="allowanceRiskPercent">{{allowanceRiskPercent}}</span>%</strong></header>
+              <div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="allowanceRiskPercent" data-field="allowanceRiskPercent"></div></div>
+            </li>
+            <li class="bar-item">
+              <header><span>Change-order exposure</span><strong><span class="dynamic-field" data-field="changeOrderRiskPercent">{{changeOrderRiskPercent}}</span>%</strong></header>
+              <div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="changeOrderRiskPercent" data-field="changeOrderRiskPercent"></div></div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Bid normalization checklist (print and use)</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Line item</th><th>Clearly priced?</th><th>Hidden overpay risk</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Waterproofing system (brand + method)</td><td>Yes / No</td><td>High</td></tr>
+            <tr><td>Allowance list (tile, fixtures, glass, vanity)</td><td>Yes / No</td><td>High</td></tr>
+            <tr><td>Change-order labor rate and markup</td><td>Yes / No</td><td>High</td></tr>
+            <tr><td>Permit ownership and reinspection fees</td><td>Yes / No</td><td>Medium</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>Consultant recommendation</h3>
+        <p><span class="dynamic-field" data-field="budgetConfidenceCheckpoint">{{budgetConfidenceCheckpoint}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>The cheapest bid is often the most expensive if allowances and change-order terms are undefined.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Am I Overpaying?</span>
+        <span>Page 3 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="cost-breakdown">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 4</p>
+          <h2 class="blueprint-section-title">Cost Breakdown</h2>
+        </div>
+        <div class="blueprint-meta">Modeled using target budget of $<span class="dynamic-field" data-field="projectCost">{{projectCost}}</span></div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which two categories deserve the hardest negotiation before contract signing?</p>
+
+      <div class="blueprint-grid-2 table-priority-layout">
+        <article class="blueprint-table-wrap">
+          <table class="blueprint-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Cost</th>
+                <th>%</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody data-field="costBreakdown" class="dynamic-block"></tbody>
+          </table>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Category intensity</h3></div>
+          <ul class="bar-list">
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="topCategory1Name">{{topCategory1Name}}</span></span><strong>$<span class="dynamic-field" data-field="topCategory1Cost">{{topCategory1Cost}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="topCategory1Percent" data-field="topCategory1Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="topCategory2Name">{{topCategory2Name}}</span></span><strong>$<span class="dynamic-field" data-field="topCategory2Cost">{{topCategory2Cost}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="topCategory2Percent" data-field="topCategory2Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="topCategory3Name">{{topCategory3Name}}</span></span><strong>$<span class="dynamic-field" data-field="topCategory3Cost">{{topCategory3Cost}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="topCategory3Percent" data-field="topCategory3Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="topCategory4Name">{{topCategory4Name}}</span></span><strong>$<span class="dynamic-field" data-field="topCategory4Cost">{{topCategory4Cost}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="topCategory4Percent" data-field="topCategory4Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="topCategory5Name">{{topCategory5Name}}</span></span><strong>$<span class="dynamic-field" data-field="topCategory5Cost">{{topCategory5Cost}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="topCategory5Percent" data-field="topCategory5Percent"></div></div></li>
+          </ul>
+          <p class="blueprint-note"><span class="dynamic-field" data-field="costBreakdownNote">{{costBreakdownNote}}</span></p>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Scrutiny sequence (highest savings first)</h3></div>
+        <ol class="blueprint-list">
+          <li>Verify labor assumptions in your top category and request crew-hour logic.</li>
+          <li>Challenge every allowance item in top two categories with real SKU targets.</li>
+          <li>Separate must-have durability items from cosmetic upgrades in writing.</li>
+          <li>Set a not-to-exceed threshold for scope creep before any work starts.</li>
+        </ol>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>Action step</h3>
+        <p><span class="dynamic-field" data-field="costBreakdownAction">{{costBreakdownAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Most overruns do not come from every line item. They come from one or two categories you did not interrogate early.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Cost Breakdown</span>
+        <span>Page 4 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="cost-drivers">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 5</p>
+          <h2 class="blueprint-section-title">Biggest Cost Drivers</h2>
+        </div>
+        <div class="blueprint-meta">Primary sensitivity points</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which choices can stay flexible, and which must be locked now to prevent expensive change orders?</p>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Driver map</h3></div>
+          <ul class="bar-list">
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="driver1Name">{{driver1Name}}</span></span><strong><span class="dynamic-field" data-field="driver1ImpactLabel">{{driver1ImpactLabel}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="driver1Percent" data-field="driver1Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="driver2Name">{{driver2Name}}</span></span><strong><span class="dynamic-field" data-field="driver2ImpactLabel">{{driver2ImpactLabel}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="driver2Percent" data-field="driver2Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="driver3Name">{{driver3Name}}</span></span><strong><span class="dynamic-field" data-field="driver3ImpactLabel">{{driver3ImpactLabel}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="driver3Percent" data-field="driver3Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="driver4Name">{{driver4Name}}</span></span><strong><span class="dynamic-field" data-field="driver4ImpactLabel">{{driver4ImpactLabel}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="driver4Percent" data-field="driver4Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="driver5Name">{{driver5Name}}</span></span><strong><span class="dynamic-field" data-field="driver5ImpactLabel">{{driver5ImpactLabel}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="driver5Percent" data-field="driver5Percent"></div></div></li>
+          </ul>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Control strategy</h3></div>
+          <div class="blueprint-grid-2">
+            <article class="score-card">
+              <h4>Lock early</h4>
+              <p><span class="dynamic-field" data-field="controlLockEarly">{{controlLockEarly}}</span></p>
+            </article>
+            <article class="score-card">
+              <h4>Hold flexible</h4>
+              <p><span class="dynamic-field" data-field="controlHoldFlexible">{{controlHoldFlexible}}</span></p>
+            </article>
+            <article class="score-card">
+              <h4>Require in bids</h4>
+              <p><span class="dynamic-field" data-field="controlRequireInBids">{{controlRequireInBids}}</span></p>
+            </article>
+            <article class="score-card">
+              <h4>Change policy</h4>
+              <p><span class="dynamic-field" data-field="controlChangePolicy">{{controlChangePolicy}}</span></p>
+            </article>
+          </div>
+        </article>
+      </div>
+
+      <div class="blueprint-table-wrap">
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Cost driver</th><th>Why it matters</th><th>Savings potential</th><th>Quality impact</th><th>Resale impact</th><th>Difficulty</th><th>ROI</th></tr>
+          </thead>
+          <tbody data-field="driverDeepDive" class="dynamic-block"></tbody>
+        </table>
+      </div>
+
+        <article class="report-section premium-visual-block">
+          <div class="report-section__header"><h3>Change-order trigger guardrails</h3></div>
+          <div class="blueprint-grid-3">
+            <article class="score-card">
+              <h4>Green light</h4>
+              <p>Change preserves waterproofing, code compliance, or accessibility safety.</p>
+            </article>
+            <article class="score-card">
+              <h4>Yellow light</h4>
+              <p>Cosmetic change with schedule impact under 2 days and no hidden trade rework.</p>
+            </article>
+            <article class="score-card">
+              <h4>Red light</h4>
+              <p>Late layout shift after rough-in or tile starts without written total-impact pricing.</p>
+            </article>
+          </div>
+        </article>
+
+      <div class="blueprint-callout">
+        <h3>Action step</h3>
+        <p><span class="dynamic-field" data-field="costDriverAction">{{costDriverAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Lock decisions that touch plumbing location, waterproofing method, and glass package before demolition begins.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Biggest Cost Drivers</span>
+        <span>Page 5 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="savings-opportunities">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 6</p>
+          <h2 class="blueprint-section-title">Savings Opportunities</h2>
+        </div>
+        <div class="blueprint-meta">Estimated potential: <span class="dynamic-field" data-field="savingsOpportunities">{{savingsOpportunities}}</span></div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which savings moves protect durability, and which ones create future repair costs?</p>
+
+      <div class="blueprint-grid-2 table-priority-layout">
+        <article class="blueprint-table-wrap">
+          <table class="blueprint-table">
+            <thead>
+              <tr>
+                <th>Opportunity</th>
+                <th>Savings</th>
+                <th>Trade-off</th>
+                <th>Difficulty</th>
+                <th>Long-term impact</th>
+              </tr>
+            </thead>
+            <tbody data-field="savingsOpportunities" class="dynamic-block"></tbody>
+          </table>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Savings scorecard</h3></div>
+          <ul class="bar-list">
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="savingsScore1Label">{{savingsScore1Label}}</span></span><strong><span class="dynamic-field" data-field="savingsScore1Confidence">{{savingsScore1Confidence}}</span></strong></header><div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="savingsScore1Percent" data-field="savingsScore1Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="savingsScore2Label">{{savingsScore2Label}}</span></span><strong><span class="dynamic-field" data-field="savingsScore2Confidence">{{savingsScore2Confidence}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="savingsScore2Percent" data-field="savingsScore2Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="savingsScore3Label">{{savingsScore3Label}}</span></span><strong><span class="dynamic-field" data-field="savingsScore3Confidence">{{savingsScore3Confidence}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="savingsScore3Percent" data-field="savingsScore3Percent"></div></div></li>
+          </ul>
+          <div class="blueprint-callout">
+            <h3>Protect quality first</h3>
+            <p><span class="dynamic-field" data-field="savingsQualityGuardrail">{{savingsQualityGuardrail}}</span></p>
+          </div>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Savings guardrail matrix</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Decision type</th><th>Safe to cut</th><th>Do not cut</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cosmetic scope</td><td>Decorative tile outside wet zones</td><td>Waterproofing membranes</td></tr>
+            <tr><td>Fixtures</td><td>Finish-tier upgrades</td><td>Valve and rough-in quality</td></tr>
+            <tr><td>Labor allocation</td><td>Non-critical trim detail</td><td>Prep, slope, and moisture protection</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Cut aesthetics before you cut invisible performance layers. Hidden failures are the most expensive failures.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Savings Opportunities</span>
+        <span>Page 6 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="if-this-were-my-house">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 7</p>
+          <h2 class="blueprint-section-title">If This Were My House...</h2>
+        </div>
+        <div class="blueprint-meta">Signature consultant recommendation page</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> What exact sequence protects your money and lowers failure risk if this were my own bathroom?</p>
+
+      <article class="report-section">
+        <div class="report-section__header">
+          <h3 class="icon-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            Recommended plan of attack
+          </h3>
+          <span class="pill">High confidence</span>
+        </div>
+        <div class="timeline-graphic">
+          <div data-field="timelineStages" class="dynamic-block"></div>
+        </div>
+      </article>
+
+      <div class="blueprint-grid-2">
+        <article class="score-card">
+          <h4>What I would protect</h4>
+          <p><span class="status-dot"></span><span class="dynamic-field" data-field="criticalMilestone">{{criticalMilestone}}</span></p>
+        </article>
+        <article class="score-card">
+          <h4>What I would simplify</h4>
+          <p><span class="status-dot"></span><span class="dynamic-field" data-field="bufferRecommendation">{{bufferRecommendation}}</span></p>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Execution sequence card</h3></div>
+        <ol class="blueprint-list">
+          <li>Lock wet-area specs and model numbers before any deposit release.</li>
+          <li>Confirm inspection hold points for rough-in and waterproofing close-up.</li>
+          <li>Freeze change-order rules before demolition starts.</li>
+          <li>Keep non-critical finish upgrades flexible until core work passes inspection.</li>
+        </ol>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>My advisor recommendation</h3>
+        <p><span class="dynamic-field" data-field="timelineAction">{{timelineAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Sequence beats style. The right order of decisions saves more than any single product swap.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>If This Were My House...</span>
+        <span>Page 7 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="contractor-comparison">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 8</p>
+          <h2 class="blueprint-section-title">Contractor Scorecard</h2>
+        </div>
+        <div class="blueprint-meta">Beyond price: quality, risk, communication, and protection</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which contractor gives the safest final-cost outcome after scope clarity, not just the lowest headline bid?</p>
+
+      <div class="blueprint-grid-3">
+        <article class="score-card">
+          <h4><span class="dynamic-field" data-field="contractorAName">{{contractorAName}}</span></h4>
+          <div class="score-number"><span class="dynamic-field" data-field="contractorAScore">{{contractorAScore}}</span></div>
+          <p><span class="dynamic-field" data-field="contractorANote">{{contractorANote}}</span></p>
+        </article>
+        <article class="score-card">
+          <h4><span class="dynamic-field" data-field="contractorBName">{{contractorBName}}</span></h4>
+          <div class="score-number"><span class="dynamic-field" data-field="contractorBScore">{{contractorBScore}}</span></div>
+          <p><span class="dynamic-field" data-field="contractorBNote">{{contractorBNote}}</span></p>
+        </article>
+        <article class="score-card">
+          <h4><span class="dynamic-field" data-field="contractorCName">{{contractorCName}}</span></h4>
+          <div class="score-number"><span class="dynamic-field" data-field="contractorCScore">{{contractorCScore}}</span></div>
+          <p><span class="dynamic-field" data-field="contractorCNote">{{contractorCNote}}</span></p>
+        </article>
+      </div>
+
+      <div class="blueprint-table-wrap">
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Score category</th><th><span class="dynamic-field" data-field="contractorAName">{{contractorAName}}</span></th><th><span class="dynamic-field" data-field="contractorBName">{{contractorBName}}</span></th><th><span class="dynamic-field" data-field="contractorCName">{{contractorCName}}</span></th></tr>
+          </thead>
+          <tbody data-field="contractorComparison" class="dynamic-block"></tbody>
+        </table>
+      </div>
+
+        <article class="report-section premium-visual-block">
+          <div class="report-section__header"><h3>Tie-breaker scorecard</h3></div>
+          <table class="blueprint-table">
+            <thead>
+              <tr><th>Factor</th><th>Weight</th><th>Winning signal</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Scope transparency</td><td>40%</td><td>Line-item inclusions, exclusions, and allowances</td></tr>
+              <tr><td>Change-order discipline</td><td>35%</td><td>Signed pre-approval policy with pricing method</td></tr>
+              <tr><td>Execution controls</td><td>25%</td><td>Named site lead and milestone check cadence</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+      <div class="blueprint-callout">
+        <h3>Selection guidance</h3>
+        <p><span class="dynamic-field" data-field="contractorSelectionGuidance">{{contractorSelectionGuidance}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>The best bid is the one you can audit line by line six weeks later when pressure is highest.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Contractor Scorecard</span>
+        <span>Page 8 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="material-planner">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 9</p>
+          <h2 class="blueprint-section-title">Contractor Negotiation Guide</h2>
+        </div>
+        <div class="blueprint-meta">Bring this page into contractor meetings</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> What proof must a contractor provide before this household releases a major deposit?</p>
+
+      <div class="blueprint-grid-2 table-priority-layout">
+        <article class="blueprint-table-wrap">
+          <table class="blueprint-table">
+            <thead>
+              <tr><th>Question to ask</th><th>Why it matters</th><th>Good answer</th><th>Red flag answer</th><th>Required proof</th></tr>
+            </thead>
+            <tbody data-field="materialPlanner" class="dynamic-block"></tbody>
+          </table>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Negotiation readiness</h3></div>
+          <div class="progress-row"><header><span><span class="dynamic-field" data-field="materialProgress1Label">{{materialProgress1Label}}</span></span><span><span class="dynamic-field" data-field="materialProgress1Percent">{{materialProgress1Percent}}</span>%</span></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="materialProgress1Percent" data-field="materialProgress1Percent"></div></div></div>
+          <div class="progress-row"><header><span><span class="dynamic-field" data-field="materialProgress2Label">{{materialProgress2Label}}</span></span><span><span class="dynamic-field" data-field="materialProgress2Percent">{{materialProgress2Percent}}</span>%</span></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="materialProgress2Percent" data-field="materialProgress2Percent"></div></div></div>
+          <div class="progress-row"><header><span><span class="dynamic-field" data-field="materialProgress3Label">{{materialProgress3Label}}</span></span><span><span class="dynamic-field" data-field="materialProgress3Percent">{{materialProgress3Percent}}</span>%</span></header><div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="materialProgress3Percent" data-field="materialProgress3Percent"></div></div></div>
+          <div class="blueprint-callout">
+            <h3>Meeting objective</h3>
+            <p>By <span class="dynamic-field" data-field="materialLockDate">{{materialLockDate}}</span>, secure written scope clarification, allowance schedule, warranty terms, and change-order process documentation before releasing a large deposit.</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Deposit-release checklist</h3></div>
+        <ol class="blueprint-list">
+          <li>Signed scope sheet with exclusions and allowance schedule.</li>
+          <li>Written change-order process with labor rate and markup.</li>
+          <li>Waterproofing method, inspection milestones, and warranty terms.</li>
+          <li>Named communication owner and escalation process.</li>
+        </ol>
+      </article>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>If you cannot verify it in writing, you cannot count on it when money is on the table.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Contractor Negotiation Guide</span>
+        <span>Page 9 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="project-checklist">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 10</p>
+          <h2 class="blueprint-section-title">Risk Heat Map</h2>
+        </div>
+        <div class="blueprint-meta">Low, medium, and high-risk execution exposures</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which risks must be closed before kickoff to avoid the most expensive schedule and budget failures?</p>
+
+      <div class="blueprint-grid-3">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Low risk</h3><span class="pill">Monitor</span></div>
+          <ul class="blueprint-checklist" data-field="checklistPhase1"></ul>
+        </article>
+        <article class="report-section">
+          <div class="report-section__header"><h3>Medium risk</h3><span class="pill">Control</span></div>
+          <ul class="blueprint-checklist" data-field="checklistPhase2"></ul>
+        </article>
+        <article class="report-section">
+          <div class="report-section__header"><h3>High risk</h3><span class="pill">Act now</span></div>
+          <ul class="blueprint-checklist" data-field="checklistPhase3"></ul>
+        </article>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section__header"><h3>Risk meter</h3></div>
+        <div class="progress-row"><header><span>Low-risk exposure</span><span><span class="dynamic-field" data-field="phase1ReadinessPercent">{{phase1ReadinessPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="phase1ReadinessPercent" data-field="phase1ReadinessPercent"></div></div></div>
+        <div class="progress-row"><header><span>Medium-risk exposure</span><span><span class="dynamic-field" data-field="phase2ReadinessPercent">{{phase2ReadinessPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="phase2ReadinessPercent" data-field="phase2ReadinessPercent"></div></div></div>
+        <div class="progress-row"><header><span>High-risk exposure</span><span><span class="dynamic-field" data-field="phase3ReadinessPercent">{{phase3ReadinessPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="phase3ReadinessPercent" data-field="phase3ReadinessPercent"></div></div></div>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Risk response timeline</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Risk type</th><th>Response deadline</th><th>Owner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Documentation gaps</td><td>Before contract signature</td><td>Homeowner + contractor</td></tr>
+            <tr><td>Inspection hold-point gaps</td><td>Before demolition</td><td>Project lead</td></tr>
+            <tr><td>Allowance ambiguity</td><td>Before deposit release</td><td>Contractor</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>Action step</h3>
+        <p><span class="dynamic-field" data-field="checklistAction">{{checklistAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Unresolved red risks before start day almost always become paid change orders later.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Risk Heat Map</span>
+        <span>Page 10 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="final-walkthrough">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 11</p>
+          <h2 class="blueprint-section-title">Five Expensive Mistakes With This Remodel</h2>
+        </div>
+        <div class="blueprint-meta">Common homeowner errors and prevention tactics</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which preventable mistakes create the highest 6-24 month regret and repair cost?</p>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Top five mistakes</h3></div>
+          <ul class="blueprint-checklist" data-field="finalWalkthroughChecklist"></ul>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Mistake risk profile</h3></div>
+          <div class="progress-row"><header><span>Likelihood of budget creep</span><span><span class="dynamic-field" data-field="craftsmanshipPercent">{{craftsmanshipPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="craftsmanshipPercent" data-field="craftsmanshipPercent"></div></div></div>
+          <div class="progress-row"><header><span>Likelihood of timeline slip</span><span><span class="dynamic-field" data-field="systemPerformancePercent">{{systemPerformancePercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="systemPerformancePercent" data-field="systemPerformancePercent"></div></div></div>
+          <div class="progress-row"><header><span>Likelihood of quality regret</span><span><span class="dynamic-field" data-field="documentationPercent">{{documentationPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="documentationPercent" data-field="documentationPercent"></div></div></div>
+          <div class="blueprint-callout">
+            <h3>Prevention strategy</h3>
+            <p><span class="dynamic-field" data-field="finalPaymentGuidance">{{finalPaymentGuidance}}</span></p>
+          </div>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Failure-cost horizon</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Time after completion</th><th>Typical failure if unmanaged</th><th>Cost range</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0-3 months</td><td>Scope/finish dispute rework</td><td>$500-$2,500</td></tr>
+            <tr><td>3-12 months</td><td>Water intrusion or grout breakdown</td><td>$1,500-$8,000</td></tr>
+            <tr><td>12-24 months</td><td>Warranty claim friction and out-of-pocket fixes</td><td>$800-$4,500</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Most expensive mistakes are documentation mistakes made before tools ever touch your home.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Five Expensive Mistakes</span>
+        <span>Page 11 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="warranty-tracker">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 12</p>
+          <h2 class="blueprint-section-title">Protection Plan and Closeout</h2>
+        </div>
+        <div class="blueprint-meta">Warranty, documentation, and payment protection strategy</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Do we have a claim-ready protection package, or just scattered warranty paperwork?</p>
+
+      <div class="blueprint-table-wrap">
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Item</th><th>Provider</th><th>Term</th><th>Start</th><th>Contact</th></tr>
+          </thead>
+          <tbody data-field="warrantyTracker" class="dynamic-block"></tbody>
+        </table>
+      </div>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Warranty strength profile</h3></div>
+          <div class="progress-row"><header><span>Labor warranty confidence</span><span><span class="dynamic-field" data-field="laborWarrantyPercent">{{laborWarrantyPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="laborWarrantyPercent" data-field="laborWarrantyPercent"></div></div></div>
+          <div class="progress-row"><header><span>Product coverage quality</span><span><span class="dynamic-field" data-field="productCoveragePercent">{{productCoveragePercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="productCoveragePercent" data-field="productCoveragePercent"></div></div></div>
+          <div class="progress-row"><header><span>Documentation completeness</span><span><span class="dynamic-field" data-field="warrantyDocumentationPercent">{{warrantyDocumentationPercent}}</span>%</span></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="warrantyDocumentationPercent" data-field="warrantyDocumentationPercent"></div></div></div>
+        </article>
+        <article class="blueprint-callout">
+          <h3>Owner action</h3>
+          <p><span class="dynamic-field" data-field="warrantyOwnerAction">{{warrantyOwnerAction}}</span></p>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Warranty claim packet checklist</h3></div>
+        <ul class="blueprint-list">
+          <li>Installer invoice and signed completion form.</li>
+          <li>Product model numbers and serial photos.</li>
+          <li>Waterproofing and inspection documentation.</li>
+          <li>Single owner contact sheet with response deadlines.</li>
+        </ul>
+      </article>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Your warranty is only as strong as your documentation speed on the day a failure appears.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Protection Plan and Closeout</span>
+        <span>Page 12 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="project-notes">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 13</p>
+          <h2 class="blueprint-section-title">Decision Summary: If You Only Remember Three Things</h2>
+        </div>
+        <div class="blueprint-meta">Highest-impact guidance for this homeowner and this remodel</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Which three decisions should govern every contractor conversation from now until closeout?</p>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Top three priorities</h3></div>
+          <ul class="blueprint-list" data-field="planningNotes"></ul>
+        </article>
+        <article class="report-section">
+          <div class="report-section__header"><h3>Ownership tracker</h3></div>
+          <ul class="bar-list">
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="actionItem1Label">{{actionItem1Label}}</span></span><strong><span class="dynamic-field" data-field="actionItem1Owner">{{actionItem1Owner}}</span></strong></header><div class="progress-track"><div class="progress-fill" style="width: 0%" data-width-field="actionItem1Percent" data-field="actionItem1Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="actionItem2Label">{{actionItem2Label}}</span></span><strong><span class="dynamic-field" data-field="actionItem2Owner">{{actionItem2Owner}}</span></strong></header><div class="progress-track"><div class="progress-fill success" style="width: 0%" data-width-field="actionItem2Percent" data-field="actionItem2Percent"></div></div></li>
+            <li class="bar-item"><header><span><span class="dynamic-field" data-field="actionItem3Label">{{actionItem3Label}}</span></span><strong><span class="dynamic-field" data-field="actionItem3Owner">{{actionItem3Owner}}</span></strong></header><div class="progress-track"><div class="progress-fill warning" style="width: 0%" data-width-field="actionItem3Percent" data-field="actionItem3Percent"></div></div></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="blueprint-table-wrap">
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>When</th><th>Decision area</th><th>What to do</th><th>Owner</th></tr>
+          </thead>
+          <tbody data-field="meetingLog" class="dynamic-block"></tbody>
+        </table>
+      </div>
+
+        <article class="report-section premium-visual-block">
+          <div class="report-section__header"><h3>Meeting script card</h3></div>
+          <ol class="blueprint-list">
+            <li>Start with unresolved risk items and assign an owner on the spot.</li>
+            <li>Confirm the next milestone and required proof before payment release.</li>
+            <li>Document every scope change in writing before approval.</li>
+          </ol>
+        </article>
+
+      <div class="blueprint-callout">
+        <h3>Action step</h3>
+        <p><span class="dynamic-field" data-field="notesAction">{{notesAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>Ownership without due dates is just hope. Hope is not a remodel control system.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Decision Summary</span>
+        <span>Page 13 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet blueprint-page-break" id="protect-before-sign">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 14</p>
+          <h2 class="blueprint-section-title">Protect Yourself Before You Sign</h2>
+        </div>
+        <div class="blueprint-meta">Contract controls tied to your budget, allowance risk, and scope complexity</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> Do you have enough written protection to keep this remodel near $<span class="dynamic-field" data-field="projectCost">{{projectCost}}</span> when bids, allowances, and changes start moving?</p>
+
+      <div class="blueprint-grid-3">
+        <article class="summary-card">
+          <span class="summary-label">Allowance risk</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="allowanceRiskPercent">{{allowanceRiskPercent}}</span>%</strong>
+          <p>Allowance uncertainty can raise final price if models and markup are not locked now.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Change-order risk</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="changeOrderRiskPercent">{{changeOrderRiskPercent}}</span>%</strong>
+          <p>Unpriced change requests are one of the fastest paths to over-budget outcomes.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Protection focus</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="protectionRiskSummary">{{protectionRiskSummary}}</span></strong>
+          <p>Use this as your legal and financial priority before any large payment release.</p>
+        </article>
+      </div>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Contractor legitimacy checklist</h3><span class="pill">Verify first</span></div>
+          <ul class="blueprint-checklist" data-field="contractorLegitimacyChecklist"></ul>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Payment schedule guidance</h3><span class="pill">Protect cash flow</span></div>
+          <p class="blueprint-note"><span class="dynamic-field" data-field="paymentGuardrailSummary">{{paymentGuardrailSummary}}</span></p>
+          <ul class="blueprint-checklist" data-field="paymentScheduleGuidance"></ul>
+        </article>
+      </div>
+
+      <article class="report-section">
+        <div class="report-section__header"><h3>Bid comparison checklist</h3><span class="pill">Normalize bids</span></div>
+        <div class="blueprint-table-wrap">
+          <table class="blueprint-table">
+            <thead>
+              <tr><th>Normalization lane</th><th>Contractor A</th><th>Contractor B</th><th>Contractor C</th><th>How to compare fairly</th></tr>
+            </thead>
+            <tbody data-field="bidNormalizationTable" class="dynamic-block"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="blueprint-grid-2 plain-english-layout">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Allowance explanation (plain English)</h3></div>
+          <div class="blueprint-table-wrap">
+            <table class="blueprint-table">
+              <thead>
+                <tr><th>Term</th><th>What it means</th><th>How it increases price</th><th>Protection move</th></tr>
+              </thead>
+              <tbody data-field="plainEnglishDefinitions" class="dynamic-block"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Change order rules</h3><span class="pill">Accept or refuse</span></div>
+          <ul class="blueprint-checklist" data-field="changeOrderRules"></ul>
+        </article>
+      </div>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Permit and inspection reminders</h3></div>
+          <ul class="blueprint-checklist" data-field="permitInspectionReminders"></ul>
+        </article>
+
+        <article class="blueprint-callout">
+          <h3>Red flags that require a hard pause</h3>
+          <ul class="blueprint-list" data-field="protectionRedFlags"></ul>
+        </article>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Final checklist before deposit release and final payment</h3></div>
+        <div class="blueprint-grid-2">
+          <div>
+            <h4 class="premium-visual-title">Before deposit release</h4>
+            <ul class="blueprint-checklist" data-field="depositReleaseChecklist"></ul>
+          </div>
+          <div>
+            <h4 class="premium-visual-title">Before final payment</h4>
+            <ul class="blueprint-checklist" data-field="finalPaymentChecklist"></ul>
+          </div>
+        </div>
+      </article>
+
+      <div class="blueprint-callout">
+        <h3>Action step</h3>
+        <p><span class="dynamic-field" data-field="protectionSectionAction">{{protectionSectionAction}}</span></p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>If it is not priced, signed, and inspectable, it is not controlled.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Protect Yourself Before You Sign</span>
+        <span>Page 14 of 15</span>
+      </footer>
+    </section>
+
+    <section class="blueprint-sheet" id="next-steps">
+      <header class="blueprint-header">
+        <div>
+          <p class="eyebrow">Page 15</p>
+          <h2 class="blueprint-section-title">Next Steps</h2>
+        </div>
+        <div class="blueprint-meta">14-day launch plan</div>
+      </header>
+
+      <p class="homeowner-question"><strong>Core decision:</strong> What must be true in the next 14 days for a safe go/no-go launch?</p>
+
+      <div class="blueprint-grid-2">
+        <article class="report-section">
+          <div class="report-section__header"><h3>Week 1</h3><span class="pill">Planning closeout</span></div>
+          <ol class="blueprint-list" data-field="week1Plan"></ol>
+        </article>
+
+        <article class="report-section">
+          <div class="report-section__header"><h3>Week 2</h3><span class="pill">Execution setup</span></div>
+          <ol class="blueprint-list" data-field="week2Plan"></ol>
+        </article>
+      </div>
+
+      <div class="blueprint-grid-3">
+        <article class="summary-card">
+          <span class="summary-label">Scope lock target</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="scopeLockDate">{{scopeLockDate}}</span></strong>
+          <p>After this date, treat all changes as formal change orders.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Bid decision target</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="bidDecisionDate">{{bidDecisionDate}}</span></strong>
+          <p>Choose contractor after warranty and scope validation.</p>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Estimated start</span>
+          <strong class="summary-value"><span class="dynamic-field" data-field="estimatedStartDate">{{estimatedStartDate}}</span></strong>
+          <p>Assumes permit timing and materials are on track.</p>
+        </article>
+      </div>
+
+      <div class="blueprint-callout">
+        <h3>Launch readiness confirmation</h3>
+        <p><span class="dynamic-field" data-field="launchReadinessRule">{{launchReadinessRule}}</span></p>
+      </div>
+
+      <article class="report-section premium-visual-block">
+        <div class="report-section__header"><h3>Go / No-Go launch gate</h3></div>
+        <table class="blueprint-table">
+          <thead>
+            <tr><th>Gate</th><th>Go condition</th><th>No-go trigger</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Scope</td><td>Signed and line-item complete</td><td>Open exclusions or unresolved allowances</td></tr>
+            <tr><td>Schedule</td><td>Milestones and inspections assigned</td><td>No hold-point sequence</td></tr>
+            <tr><td>Financial control</td><td>Change-order policy signed</td><td>Verbal-only change process</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <div class="report-section">
+        <div class="report-section__header"><h3>Final decision rule</h3></div>
+        <p class="blueprint-note">Use this as your filter for every contractor recommendation, upgrade option, and change request: if it does not improve reliability, clarity, or long-term value for this household, defer it.</p>
+      </div>
+
+      <article class="blueprint-callout premium-visual-block">
+        <h3>Memorable takeaway</h3>
+        <p>A delayed start with control is cheaper than a fast start with ambiguity.</p>
+      </article>
+
+      <footer class="blueprint-sheet-footer">
+        <span>Next Steps</span>
+        <span>Page 15 of 15</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function populateBlueprintSampleData() {
+      const SAVED_PROJECTS_KEY = "heq_saved_projects";
+
+      function parseNumber(value) {
+        if (typeof value === "number") {
+          return Number.isFinite(value) ? value : 0;
+        }
+        const normalized = String(value || "").replace(/[^0-9.-]/g, "");
+        const numeric = Number.parseFloat(normalized);
+        return Number.isFinite(numeric) ? numeric : 0;
+      }
+
+      function formatCurrencyValue(value) {
+        const amount = parseNumber(value);
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
+      }
+
+      function readSavedProjects() {
+        try {
+          const raw = window.localStorage.getItem(SAVED_PROJECTS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_error) {
+          return [];
+        }
+      }
+
+      function normalizeQuote(quote) {
+        if (!quote || typeof quote !== "object") {
+          return null;
+        }
+
+        const contractorName = String(quote.contractorName || quote.title || "").trim();
+        const quoteAmount = parseNumber(quote.quoteAmount ?? quote.total ?? quote.quote);
+
+        if (!contractorName || quoteAmount <= 0) {
+          return null;
+        }
+
+        return {
+          contractorName,
+          quoteAmount,
+          statusKey: String(quote.statusKey || ""),
+          statusLabel: String(quote.statusLabel || "Quote received"),
+          recommendation: String(quote.recommendation || "Validate scope inclusions, exclusions, and allowance assumptions in writing."),
+          differenceFromAverage: parseNumber(quote.differenceFromAverage),
+        };
+      }
+
+      function resolveContractorQuoteContext() {
+        const params = new URLSearchParams(window.location.search);
+        const requestedProjectId = String(params.get("projectId") || "").trim();
+        const savedProjects = readSavedProjects();
+
+        const bathroomProjects = savedProjects.filter((project) => {
+          const calculatorId = String(project?.calculatorId || "").toLowerCase();
+          const projectType = String(project?.projectType || "").toLowerCase();
+          const projectName = String(project?.projectName || "").toLowerCase();
+          return calculatorId === "bathroom-remodel" || projectType.includes("bathroom") || projectName.includes("bathroom");
+        });
+
+        const selectedProject = requestedProjectId
+          ? bathroomProjects.find((project) => String(project?.id || "") === requestedProjectId)
+          : bathroomProjects[0];
+
+        if (!selectedProject) {
+          return {
+            hasQuotes: false,
+            quotes: [],
+          };
+        }
+
+        const quotes = Array.isArray(selectedProject.contractorQuotes)
+          ? selectedProject.contractorQuotes.map(normalizeQuote).filter(Boolean).slice(0, 3)
+          : [];
+
+        return {
+          hasQuotes: quotes.length > 0,
+          quotes,
+          estimateAverage: parseNumber(selectedProject?.estimateValues?.average || selectedProject?.estimateTotal),
+        };
+      }
+
+      const fieldValues = {
+        homeownerNames: "Jordan and Casey Lee",
+        propertyAddress: "1847 Willow Creek Dr, Charlotte, NC 28209",
+        reportDate: "July 24, 2026",
+        projectCost: "36,800",
+        budgetLow: "31,200",
+        budgetHigh: "44,500",
+        timeline: "8-10 weeks",
+        squareFootage: "132",
+        layoutStrategy: "Keep plumbing walls, expand shower footprint",
+        finishLevel: "Upper mid-range",
+        overallReadinessPercent: "84",
+        scopeClarityPercent: "88",
+        budgetConfidencePercent: "81",
+        scheduleReadinessPercent: "79",
+        functionScore: "8.6",
+        functionScoreNote: "Layout and fixture choices improve daily usability without overbuilding.",
+        budgetFitScore: "8.1",
+        budgetFitScoreNote: "Current scope fits target budget with contingency preserved.",
+        roi: "64-72%",
+        roiNote: "Balanced finish selections and waterproofing quality support stronger resale recovery.",
+        projectComplexity: "Medium-High",
+        projectComplexityNote: "Glass package, tile coverage, and custom vanity coordination increase sequencing risk.",
+        primaryGoal1: "Improve shower comfort and waterproofing durability",
+        primaryGoal2: "Add storage with custom vanity and linen niche",
+        primaryGoal3: "Reduce long-term maintenance with resilient finishes",
+        primaryGoal4: "Hold budget under 45k including reserve",
+        riskWatch1: "Late fixture substitutions could add cost and lead time",
+        riskWatch2: "Permit review lag may shift construction start",
+        riskWatch3: "Tile pattern complexity may increase labor hours",
+        executiveRecommendation: "For this 132 sq ft layout and your budget target, the highest-value move is to lock wet-area scope and all allowances before bid selection; this protects against expensive mid-project surprises while preserving your premium finish goals.",
+        budgetLowAssumption: "Builder-grade fixture package with minimal layout changes",
+        budgetTargetAssumption: "Mid-range finishes with selective upgrades in wet zones",
+        budgetHighAssumption: "Expanded tile scope, premium glass, and higher allowance risk",
+        recommendedContingency: "$4,000-$5,500",
+        marketRangeLow: "33,900",
+        marketRangeHigh: "35,900",
+        marketDifferenceLabel: "+$1,700 to +$2,900",
+        marketPricingStatus: "4%-8% above market",
+        biggestRisk: "Allowance ambiguity",
+        topRecommendation: "Lock inclusions before bid award",
+        pricingVerdict: "You appear to be paying approximately 4%-8% above expected market pricing for this exact layout strategy.",
+        pricingWhy: "The largest premium comes from frameless glass thickness, custom vanity fabrication detail, and broad allowance language that can hide downstream change costs.",
+        pricingConfidencePercent: "83",
+        allowanceRiskPercent: "61",
+        changeOrderRiskPercent: "57",
+        budgetCategory1Name: "Materials",
+        budgetCategory1Percent: "42",
+        budgetCategory2Name: "Labor",
+        budgetCategory2Percent: "34",
+        budgetCategory3Name: "Plumbing + Electrical",
+        budgetCategory3Percent: "18",
+        budgetConfidenceCheckpoint: "Bottom-line money control: approve bids only after every allowance, exclusion, and markup is line-item verified so your 36.8k target is protected from silent scope drift.",
+        topCategory1Name: "Tile and setting materials",
+        topCategory1Cost: "8,950",
+        topCategory1Percent: "24",
+        topCategory2Name: "Labor install package",
+        topCategory2Cost: "12,500",
+        topCategory2Percent: "34",
+        topCategory3Name: "Shower glass and hardware",
+        topCategory3Cost: "3,850",
+        topCategory3Percent: "10",
+        topCategory4Name: "Vanity and storage millwork",
+        topCategory4Cost: "4,200",
+        topCategory4Percent: "11",
+        topCategory5Name: "Fixtures, plumbing, and electric",
+        topCategory5Cost: "5,900",
+        topCategory5Percent: "16",
+        costBreakdownNote: "Labor and tile scope are the dominant drivers, so better specification detail here has the highest expected savings return.",
+        costBreakdownAction: "Clear Action: require bidders to separate waterproofing, tile prep, and finish-install labor into distinct line items before selection.",
+        driver1Name: "Tile coverage expansion",
+        driver1ImpactLabel: "High impact",
+        driver1Percent: "86",
+        driver2Name: "Custom vanity fabrication",
+        driver2ImpactLabel: "High impact",
+        driver2Percent: "79",
+        driver3Name: "Frameless glass thickness",
+        driver3ImpactLabel: "Moderate impact",
+        driver3Percent: "62",
+        driver4Name: "Relocation of plumbing lines",
+        driver4ImpactLabel: "Moderate impact",
+        driver4Percent: "58",
+        driver5Name: "Premium fixture finishes",
+        driver5ImpactLabel: "Moderate impact",
+        driver5Percent: "52",
+        controlLockEarly: "Lock all wet-area fixture models before contract execution.",
+        controlHoldFlexible: "Keep mirror and accessory package flexible until week 4.",
+        controlRequireInBids: "Demand allowance schedule by brand/model in every bid.",
+        controlChangePolicy: "Any scope change above 500 requires signed cost and schedule addendum.",
+        costDriverAction: "Clear Action: approve a contractor only after each high-impact driver has a written cap, allowance schedule, and signed change-order trigger tied to schedule impact.",
+        savingsOpportunities: "$2,800-$4,100 potential",
+        savingsScore1Label: "Keep plumbing locations fixed",
+        savingsScore1Confidence: "High confidence",
+        savingsScore1Percent: "87",
+        savingsScore2Label: "Limit full-height tile to focal wall",
+        savingsScore2Confidence: "Medium confidence",
+        savingsScore2Percent: "64",
+        savingsScore3Label: "Use semi-custom vanity instead of full custom",
+        savingsScore3Confidence: "Medium confidence",
+        savingsScore3Percent: "59",
+        savingsQualityGuardrail: "Non-negotiable for this bathroom: do not reduce waterproofing spec, slope validation, or substrate prep quality; those cuts create the highest long-term failure risk.",
+        criticalMilestone: "I would protect waterproofing detail, fan performance, and transition detailing first because these affect durability, mold risk, and maintenance costs for years.",
+        bufferRecommendation: "I would simplify decorative tile outside wet zones and use semi-custom vanity detailing to preserve design quality while reducing installation complexity.",
+        timelineAction: "If this were my bathroom, I would keep plumbing in place, trim high-cost aesthetic scope, and reinvest those dollars into waterproofing QA, better ventilation, and contract clarity; that improves durability, lowers maintenance burden, and protects resale confidence.",
+        contractorAScore: "8.7",
+        contractorAName: "Harbor Build Co.",
+        contractorANote: "Best scope clarity and strong warranty language",
+        contractorBScore: "7.9",
+        contractorBName: "Riverstone Bath + Tile",
+        contractorBNote: "Competitive price but broader allowances",
+        contractorCScore: "7.2",
+        contractorCName: "Summit Renovations Group",
+        contractorCNote: "Lowest cost with multiple exclusions",
+        contractorSelectionGuidance: "For your layout and finish level, I would select the bidder with the strongest scope clarity and change-order control package, even if not lowest bid, because it produces a more predictable final cost.",
+        materialProgress1Label: "Question quality",
+        materialProgress1Percent: "89",
+        materialProgress2Label: "Documentation quality",
+        materialProgress2Percent: "71",
+        materialProgress3Label: "Negotiation leverage",
+        materialProgress3Percent: "84",
+        materialLockDate: "August 9, 2026",
+        phase1ReadinessPercent: "26",
+        phase2ReadinessPercent: "49",
+        phase3ReadinessPercent: "72",
+        checklistAction: "Clear Action: close high-risk contract items before signing, especially allowance ambiguity, signed change-order policy, and waterproofing hold-point inspections.",
+        craftsmanshipPercent: "67",
+        systemPerformancePercent: "58",
+        documentationPercent: "63",
+        finalPaymentGuidance: "Prevent high-cost mistakes by enforcing model-number lock lists, inspection hold points, and signed change-order approvals before any affected work proceeds.",
+        laborWarrantyPercent: "82",
+        productCoveragePercent: "89",
+        warrantyDocumentationPercent: "74",
+        warrantyOwnerAction: "Store warranties, model numbers, and installer contacts in one homeowner folder with renewal/service deadlines to reduce maintenance friction.",
+        actionItem1Label: "Lock waterproofing and ventilation standards",
+        actionItem1Owner: "Homeowner + GC",
+        actionItem1Percent: "74",
+        actionItem2Label: "Require allowance and exclusions addendum",
+        actionItem2Owner: "GC",
+        actionItem2Percent: "92",
+        actionItem3Label: "Simplify finish scope with best value swaps",
+        actionItem3Owner: "Designer + Homeowner",
+        actionItem3Percent: "66",
+        notesAction: "Clear Action: use this page as your final contract-readiness checklist before first payment release; unresolved ownership equals unresolved risk.",
+        scopeLockDate: "Aug 9, 2026",
+        bidDecisionDate: "Aug 14, 2026",
+        estimatedStartDate: "Aug 26, 2026",
+        launchReadinessRule: "Start only when scope lock, permit status, procurement plan, and communication cadence are all in writing; this is the strongest protection against budget and schedule drift."
+      };
+
+      const blockValues = {
+        costBreakdown: `
+          <tr><td>Materials</td><td>$15,450</td><td>42%</td><td>Tile, vanity, fixtures, glass, paint</td></tr>
+          <tr><td>Labor</td><td>$12,500</td><td>34%</td><td>Demolition, prep, install, finish work</td></tr>
+          <tr><td>Plumbing</td><td>$4,100</td><td>11%</td><td>Fixture set, valve updates, testing</td></tr>
+          <tr><td>Electrical</td><td>$2,450</td><td>7%</td><td>Lighting, outlets, fan, switch updates</td></tr>
+          <tr><td>Permits and inspections</td><td>$1,150</td><td>3%</td><td>Permit fees and inspection cycle</td></tr>
+          <tr><td>Contingency reserve</td><td>$1,150</td><td>3%</td><td>Hidden conditions and change control</td></tr>
+        `,
+        driverDeepDive: `
+          <tr><td>Expanded tile coverage</td><td>Higher labor and substrate prep complexity</td><td>$800-$1,300</td><td>Low to medium</td><td>Low</td><td>Low</td><td>High</td></tr>
+          <tr><td>Custom vanity fabrication</td><td>Shop drawing revisions and lead-time risk</td><td>$900-$1,400</td><td>Low if storage plan is preserved</td><td>Low</td><td>Medium</td><td>Medium-High</td></tr>
+          <tr><td>Premium frameless glass spec</td><td>Material and install precision premiums</td><td>$500-$900</td><td>Low</td><td>Low</td><td>Low</td><td>Medium</td></tr>
+          <tr><td>Fixture finish upgrades</td><td>Cost premium with minor functional gain</td><td>$300-$700</td><td>Low</td><td>Low</td><td>Low</td><td>Medium</td></tr>
+        `,
+        savingsOpportunities: `
+          <tr><td>Keep plumbing exactly where it is</td><td>$1,200-$1,800</td><td>Minimal if fixture performance is maintained</td><td>Low</td><td>Preserves resale while reducing hidden wall work risk</td></tr>
+          <tr><td>Limit full-height tile outside shower zones</td><td>$800-$1,300</td><td>Slightly less visual drama in non-wet walls</td><td>Medium</td><td>Minimal resale impact when focal areas stay premium</td></tr>
+          <tr><td>Use semi-custom vanity instead of full custom</td><td>$900-$1,400</td><td>Fewer bespoke details</td><td>Medium</td><td>Maintains function if storage layout is designed well</td></tr>
+        `,
+        timelineStages: `
+          <ul class="blueprint-list">
+            <li>Keep current plumbing layout: likely savings $1,200-$1,800 with near-zero function downside.</li>
+            <li>Reduce non-wet-zone decorative tile: likely savings $800-$1,300 and lower grout maintenance load.</li>
+            <li>Upgrade waterproofing QA checkpoints: reduces probability of the most expensive post-remodel failures.</li>
+            <li>Require allowance transparency by model and markup: improves final-cost predictability and negotiation leverage.</li>
+            <li>Use signed change-order discipline: protects schedule and removes verbal-scope ambiguity.</li>
+            <li>Keep contingency for true hidden conditions, not late aesthetic upgrades.</li>
+          </ul>
+        `,
+        contractorComparison: `
+          <tr><td>Scope clarity</td><td>9/10 - detailed inclusions and exclusions</td><td>7/10 - moderate allowance ambiguity</td><td>5/10 - broad assumptions</td></tr>
+          <tr><td>Warranty quality</td><td>9/10 - strong labor terms</td><td>7/10 - standard language</td><td>6/10 - basic coverage</td></tr>
+          <tr><td>Communication confidence</td><td>8/10 - consistent cadence</td><td>7/10 - responsive but less structured</td><td>6/10 - reactive communication</td></tr>
+          <tr><td>Change-order protection</td><td>9/10 - formal approval process</td><td>7/10 - adequate controls</td><td>5/10 - less defined process</td></tr>
+          <tr><td>Transparency</td><td>9/10 - line-item detail</td><td>7/10 - partial detail</td><td>5/10 - limited detail</td></tr>
+        `,
+        materialPlanner: `
+          <tr><td>Can you provide a complete inclusion/exclusion list?</td><td>Prevents scope disputes and surprise charges</td><td>"Yes, itemized in writing by trade"</td><td>"We will figure it out as we go"</td><td>Scope sheet attached to contract</td></tr>
+          <tr><td>How are allowances defined and reconciled?</td><td>Controls budget drift from selections</td><td>"By model and unit cost with markup stated"</td><td>"Allowance is a rough placeholder"</td><td>Allowance schedule with formulas</td></tr>
+          <tr><td>What is your change-order process?</td><td>Prevents verbal and undocumented cost increases</td><td>"No work proceeds without signed CO"</td><td>"We will settle up at the end"</td><td>Signed change-order policy</td></tr>
+          <tr><td>What waterproofing system and inspection points are used?</td><td>Most expensive failures start here</td><td>"Named system with hold-point inspections"</td><td>"Standard method, no formal hold points"</td><td>Waterproofing scope and inspection checklist</td></tr>
+          <tr><td>Who is daily site lead and communication owner?</td><td>Reduces coordination mistakes and delays</td><td>"Named PM with weekly update cadence"</td><td>"Crew will keep you posted"</td><td>Communication plan in writing</td></tr>
+        `,
+        checklistPhase1: `
+          <li>Paint color sequencing and accessory selection timing</li>
+          <li>Minor schedule shifts under one week with buffer maintained</li>
+          <li>Non-critical aesthetic substitutions with equivalent durability</li>
+          <li>Mirror and decor package finalization timing</li>
+        `,
+        checklistPhase2: `
+          <li>Allowance structure clarity by model and unit pricing</li>
+          <li>Trade coordination on custom vanity and glass sequencing</li>
+          <li>Procurement lead times for specialty materials</li>
+          <li>Communication cadence and escalation responsiveness</li>
+        `,
+        checklistPhase3: `
+          <li>Missing or vague waterproofing specification language</li>
+          <li>Verbal-only scope changes without signed documentation</li>
+          <li>Large allowances without transparent markup terms</li>
+          <li>No explicit hold points for rough-in and wet-area inspection</li>
+        `,
+        finalWalkthroughChecklist: `
+          <li>No written allowance schedule by model and finish (avg cost impact: $1,500-$3,500)</li>
+          <li>Approving verbal change orders (avg cost impact: $900-$2,400)</li>
+          <li>Under-specifying waterproofing and ventilation (avg remediation: $2,500-$8,000)</li>
+          <li>Choosing contractor by bid total only (avg overrun risk: 8%-15%)</li>
+          <li>Releasing final payment before documentation closeout (avg leverage loss: $1,000+)</li>
+        `,
+        warrantyTracker: `
+          <tr><td>Waterproofing labor</td><td>Contractor A</td><td>3 years</td><td>Aug 2026</td><td>service@contractora.com</td></tr>
+          <tr><td>Shower glass</td><td>Clearline Glass</td><td>10 years</td><td>Sep 2026</td><td>support@clearlineglass.com</td></tr>
+          <tr><td>Vanity hardware</td><td>Northfield Millwork</td><td>5 years</td><td>Aug 2026</td><td>warranty@northfield.com</td></tr>
+          <tr><td>Faucet and valves</td><td>Delta</td><td>Limited lifetime</td><td>Aug 2026</td><td>1-800-345-DELTA</td></tr>
+        `,
+        planningNotes: `
+          <li>Protect wet-area durability first: waterproofing detail and ventilation quality should not be downgraded.</li>
+          <li>Control budget with contract clarity: lock scope, allowances, and change-order rules before deposit release.</li>
+          <li>Buy value, not low price: select the contractor with strongest transparency and execution controls.</li>
+        `,
+        meetingLog: `
+          <tr><td>Before contract</td><td>Scope control</td><td>Finalize inclusions/exclusions and allowance sheet</td><td>Homeowner + GC</td></tr>
+          <tr><td>Before deposit</td><td>Risk control</td><td>Sign change-order and hold-point inspection policy</td><td>GC</td></tr>
+          <tr><td>Before procurement</td><td>Cost control</td><td>Approve value-engineering swaps with low quality tradeoff</td><td>Homeowner + Designer</td></tr>
+          <tr><td>Before start</td><td>Execution control</td><td>Confirm site lead, schedule cadence, and escalation path</td><td>Project lead</td></tr>
+        `,
+        week1Plan: `
+          <li>Confirm final contractor and execute contract addenda</li>
+          <li>Freeze allowances and complete model/finish register</li>
+          <li>Finalize permit packet and expected approval timeline</li>
+          <li>Set weekly check-in schedule with issue tracker</li>
+        `,
+        week2Plan: `
+          <li>Release all purchase orders for long-lead components</li>
+          <li>Run pre-demo protection plan for adjacent rooms</li>
+          <li>Confirm rough-in inspection hold points and owner attendance</li>
+          <li>Approve kickoff checklist and demolition start readiness</li>
+        `
+      };
+
+      function clampPercent(value) {
+        const numeric = Number.parseFloat(String(value || "").replace(/[^0-9.]/g, ""));
+        if (!Number.isFinite(numeric)) {
+          return 0;
+        }
+        return Math.max(0, Math.min(100, numeric));
+      }
+
+      function summarizeRiskBand(percent) {
+        if (percent >= 70) {
+          return "High";
+        }
+
+        if (percent >= 45) {
+          return "Moderate";
+        }
+
+        return "Low";
+      }
+
+      function buildProtectionGuideData() {
+        const allowanceRisk = clampPercent(fieldValues.allowanceRiskPercent);
+        const changeOrderRisk = clampPercent(fieldValues.changeOrderRiskPercent);
+        const scopeClarity = clampPercent(fieldValues.scopeClarityPercent);
+        const budgetConfidence = clampPercent(fieldValues.budgetConfidencePercent);
+        const highRiskExposure = clampPercent(fieldValues.phase3ReadinessPercent);
+        const recommendedContingency = fieldValues.recommendedContingency || "5%-10% of project budget";
+
+        const allowanceRiskBand = summarizeRiskBand(allowanceRisk);
+        const changeRiskBand = summarizeRiskBand(changeOrderRisk);
+        const holdPointAdvisor = highRiskExposure >= 60
+          ? "a third-party inspector or consultant"
+          : "the local building inspector and your project lead";
+
+        return {
+          fields: {
+            protectionRiskSummary: `${allowanceRiskBand} allowance risk / ${changeRiskBand} change-order risk`,
+            paymentGuardrailSummary: `With scope clarity at ${scopeClarity}% and budget confidence at ${budgetConfidence}%, tie payments to signed milestones and verified inspections, not calendar dates.`,
+            protectionSectionAction: `Before your next payment, lock all allowances by model number, confirm permit ownership in writing, and require signed change-order pricing so your ${formatCurrencyValue(fieldValues.projectCost)} target stays protected with contingency ${recommendedContingency}.`,
+          },
+          blocks: {
+            contractorLegitimacyChecklist: `
+              <li>Verify active license, insurance, and local registration in your state and municipality.</li>
+              <li>Confirm who will supervise your job daily and who signs change orders.</li>
+              <li>Request three recent bathroom projects with similar scope and budget range.</li>
+              <li>Check unresolved complaints, lien history, and warranty response behavior.</li>
+              <li>Require a written scope with inclusions, exclusions, allowance schedule, and permit responsibility.</li>
+            `,
+            paymentScheduleGuidance: `
+              <li>Keep initial deposit limited and tied to real mobilization milestones and documented procurement.</li>
+              <li>Split progress payments by inspection-ready milestones: rough-in, waterproofing, tile completion, and fixture set.</li>
+              <li>Release each payment only after milestone proof is documented with photos and signed notes.</li>
+              <li>Hold a final retainage until punch list, closeout docs, and warranty package are complete.</li>
+            `,
+            bidNormalizationTable: `
+              <tr><td>Demolition and disposal</td><td>Included</td><td>Excluded</td><td>Allowance</td><td>Add missing scope to each bid before comparing totals.</td></tr>
+              <tr><td>Waterproofing system</td><td>Brand + method listed</td><td>Generic language</td><td>Not specified</td><td>Normalize to the same named system and method.</td></tr>
+              <tr><td>Allowances (tile, vanity, glass)</td><td>Model-linked</td><td>Dollar-only</td><td>Broad placeholders</td><td>Use equal model numbers or equal allowance values with markup shown.</td></tr>
+              <tr><td>Change-order pricing</td><td>Signed formula</td><td>Labor only</td><td>Verbal</td><td>Require written unit rates and markup for all bids.</td></tr>
+              <tr><td>Permit and inspections</td><td>Included</td><td>Owner responsibility</td><td>Unclear</td><td>Assign permit owner and all fees in writing before comparing.</td></tr>
+            `,
+            plainEnglishDefinitions: `
+              <tr><td>Allowance</td><td>A budget placeholder for something not fully selected yet.</td><td>If your final selection costs more than the placeholder, you pay the difference plus markup.</td><td>Lock allowances by brand/model and unit cost before signing.</td></tr>
+              <tr><td>Exclusion</td><td>Work or materials not included in the contract price.</td><td>Excluded items reappear later as extra charges.</td><td>List all exclusions now and price likely ones before signing.</td></tr>
+              <tr><td>Change order</td><td>A written contract change for scope, price, or schedule.</td><td>Verbal changes usually become expensive, disputed charges.</td><td>Accept only signed changes with full cost and schedule impact.</td></tr>
+              <tr><td>Contingency</td><td>Reserved budget for hidden conditions and true unknowns.</td><td>No contingency forces stressful cuts or debt when issues appear.</td><td>Maintain ${recommendedContingency} and use it only for documented unknowns.</td></tr>
+              <tr><td>Hold point</td><td>A required inspection checkpoint before work continues.</td><td>Skipping hold points can hide defects behind walls.</td><td>Require hold-point signoff by ${holdPointAdvisor}.</td></tr>
+            `,
+            changeOrderRules: `
+              <li>Accept only if it protects code compliance, waterproofing durability, or safety.</li>
+              <li>Refuse same-day pressure decisions without written total cost and schedule impact.</li>
+              <li>Require before-and-after scope language plus labor, materials, markup, and added days.</li>
+              <li>Do not allow work to proceed until all decision-makers sign the change order.</li>
+              <li>Track cumulative change-order spend against contingency every week.</li>
+            `,
+            permitInspectionReminders: `
+              <li>Confirm permit responsibility in writing: contractor pull preferred unless local rules require owner-builder status.</li>
+              <li>Verify permit trigger points for plumbing, electrical, ventilation, and structural changes.</li>
+              <li>Set hold points before wall closure: rough plumbing, rough electrical, and waterproofing inspection.</li>
+              <li>Document inspector signoff dates and keep photos before insulation or tile covers work.</li>
+              <li>If scope complexity is high, schedule an independent quality review before close-in.</li>
+            `,
+            protectionRedFlags: `
+              <li>Vague scope language such as "standard install" without specifications.</li>
+              <li>Verbal-only changes or requests to "settle up later".</li>
+              <li>Large allowances without model numbers, unit costs, or markup rules.</li>
+              <li>No signed change-order process before work starts.</li>
+              <li>Payment requests not tied to inspection-ready milestones.</li>
+            `,
+            depositReleaseChecklist: `
+              <li>Signed contract includes inclusions, exclusions, and model-level allowances.</li>
+              <li>Permit owner, expected inspection sequence, and hold points are documented.</li>
+              <li>Change-order process with unit rates and markup is signed by both parties.</li>
+            `,
+            finalPaymentChecklist: `
+              <li>Punch list is complete and verified in writing.</li>
+              <li>Final inspections and permit closeout are documented.</li>
+              <li>Warranty packet, product documentation, and care instructions are delivered.</li>
+            `,
+          },
+        };
+      }
+
+      const protectionGuideData = buildProtectionGuideData();
+      Object.assign(fieldValues, protectionGuideData.fields);
+      Object.assign(blockValues, protectionGuideData.blocks);
+
+      const quoteContext = resolveContractorQuoteContext();
+
+      if (quoteContext.hasQuotes) {
+        const quotes = quoteContext.quotes;
+        const slots = [quotes[0], quotes[1], quotes[2]];
+        const scoreByStatus = {
+          "within-range": "8.9",
+          "slightly-above": "8.2",
+          "slightly-below": "8.3",
+          "significantly-above": "7.2",
+          "significantly-below": "7.4",
+        };
+
+        slots.forEach((entry, index) => {
+          const slot = index + 1;
+          const nameKey = `contractor${String.fromCharCode(64 + slot)}Name`;
+          const scoreKey = `contractor${String.fromCharCode(64 + slot)}Score`;
+          const noteKey = `contractor${String.fromCharCode(64 + slot)}Note`;
+
+          if (!entry) {
+            fieldValues[nameKey] = `Contractor ${String.fromCharCode(64 + slot)}`;
+            fieldValues[scoreKey] = "--";
+            fieldValues[noteKey] = "Awaiting bid details.";
+            return;
+          }
+
+          fieldValues[nameKey] = entry.contractorName;
+          fieldValues[scoreKey] = scoreByStatus[entry.statusKey] || "7.9";
+          fieldValues[noteKey] = `${formatCurrencyValue(entry.quoteAmount)} - ${entry.statusLabel}`;
+        });
+
+        const averageBudget = quoteContext.estimateAverage;
+        const quoteRows = slots.map((entry) => {
+          if (!entry) {
+            return {
+              amount: "Awaiting bid",
+              delta: "Awaiting bid",
+              signal: "Awaiting bid",
+              recommendation: "Awaiting bid documentation",
+            };
+          }
+
+          const deltaValue = averageBudget > 0 ? entry.quoteAmount - averageBudget : entry.differenceFromAverage;
+          const deltaText = `${deltaValue >= 0 ? "+" : "-"}${formatCurrencyValue(Math.abs(deltaValue))}`;
+          return {
+            amount: formatCurrencyValue(entry.quoteAmount),
+            delta: averageBudget > 0 ? `${deltaText} vs modeled average` : "Modeled average unavailable",
+            signal: entry.statusLabel,
+            recommendation: entry.recommendation,
+          };
+        });
+
+        blockValues.contractorComparison = `
+          <tr><td>Bid amount</td><td>${quoteRows[0].amount}</td><td>${quoteRows[1].amount}</td><td>${quoteRows[2].amount}</td></tr>
+          <tr><td>Price position</td><td>${quoteRows[0].delta}</td><td>${quoteRows[1].delta}</td><td>${quoteRows[2].delta}</td></tr>
+          <tr><td>Risk signal</td><td>${quoteRows[0].signal}</td><td>${quoteRows[1].signal}</td><td>${quoteRows[2].signal}</td></tr>
+          <tr><td>Advisory note</td><td>${quoteRows[0].recommendation}</td><td>${quoteRows[1].recommendation}</td><td>${quoteRows[2].recommendation}</td></tr>
+        `;
+
+        fieldValues.contractorSelectionGuidance = "Choose the contractor that combines strong documentation discipline with stable price position, then lock inclusions, exclusions, and change-order policy before deposit release.";
+      }
+
+      function applyContractorScorecardState() {
+        const section = document.getElementById("contractor-comparison");
+        if (!section) {
+          return;
+        }
+
+        if (!quoteContext.hasQuotes) {
+          section.hidden = true;
+        }
+      }
+
+      const pageInsights = {
+        "cover-page": {
+          bottomLine: "Your plan is financially recoverable and operationally strong if you lock scope language before bid award.",
+          signal: "recommendation",
+          insightLabel: "Consultant Observation",
+          insight: "For this finish profile, final-cost regret usually comes from loose allowance language rather than one expensive fixture.",
+          action: "Before selecting a contractor, require a signed inclusions, exclusions, and allowance schedule tied to model numbers."
+        },
+        "executive-summary": {
+          bottomLine: "You are one decision cycle away from a strong outcome; sequencing control is the key gap.",
+          signal: "caution",
+          insightLabel: "Why This Matters",
+          insight: "The most common schedule slip in bathrooms like this is vanity templating before tile readiness is verified.",
+          action: "Approve a written installation sequence with inspection hold points before contract signature."
+        },
+        "am-i-overpaying": {
+          bottomLine: "You are modestly above market; targeted negotiation on allowances and decorative scope can likely recover a meaningful portion without reducing quality.",
+          signal: "caution",
+          insightLabel: "Market Insight",
+          insight: "Reducing uncertainty in bid structure can lower final spend as much as cutting finish scope.",
+          action: "Negotiate exclusions and allowance markup language first, then trim non-wet-zone decorative scope if needed."
+        },
+        "cost-breakdown": {
+          bottomLine: "Labor and tile-prep lines are your leverage zone; transparency there has the highest expected savings return.",
+          signal: "recommendation",
+          insightLabel: "Hidden Cost Driver",
+          insight: "Two similar bid totals can carry very different rework risk once prep assumptions are compared line by line.",
+          action: "Require side-by-side labor breakout for prep, waterproofing, and finish installation before selecting a bid."
+        },
+        "cost-drivers": {
+          bottomLine: "Your top cost drivers are controllable if model-level selections and change triggers are fixed before mobilization.",
+          signal: "caution",
+          insightLabel: "Consultant Observation",
+          insight: "Premium glass and millwork are rarely the overrun source by themselves; integration scope ambiguity is.",
+          action: "Set written cost caps and signed change triggers for each high-impact driver before deposit release."
+        },
+        "savings-opportunities": {
+          bottomLine: "You can reduce budget by roughly 2.8k-4.1k while preserving comfort, durability, and resale support if cuts are targeted correctly.",
+          signal: "recommendation",
+          insightLabel: "Trade-off Check",
+          insight: "Homeowners often over-cut visible finish scope while under-protecting hidden moisture-control details.",
+          action: "Take savings only from low-risk aesthetic scope and keep waterproofing, ventilation, and substrate prep fully protected."
+        },
+        "if-this-were-my-house": {
+          bottomLine: "I would prioritize reliability over decorative escalation: lock performance details first, then simplify aesthetics where resale impact is low.",
+          signal: "recommendation",
+          insightLabel: "Advisor Perspective",
+          insight: "Bathrooms designed for easier cleaning and maintenance consistently outperform busier designs in long-term owner satisfaction.",
+          action: "Follow this sequence: lock durability specs, simplify low-impact aesthetics, then reinvest savings into execution controls."
+        },
+        "contractor-comparison": {
+          bottomLine: "Best-value contractor for this scope is the one with strongest transparency and change-order governance, not the lowest headline number.",
+          signal: "risk",
+          insightLabel: "Selection Signal",
+          insight: "Weak exclusion language is the most frequent cause of final-price drift in bathroom contracts.",
+          action: "Award only to the contractor who provides line-item inclusions, exclusions, and signed change-order governance."
+        },
+        "material-planner": {
+          bottomLine: "Your negotiation quality now will determine final-budget predictability more than any single material pick.",
+          signal: "recommendation",
+          insightLabel: "Negotiation Advantage",
+          insight: "Communication cadence and documentation standards are strong predictors of closeout quality and claim friction.",
+          action: "Use this page live in bid meetings and request written proof for every critical answer before moving forward."
+        },
+        "project-checklist": {
+          bottomLine: "High-risk exposures remain concentrated in documentation gaps and inspection control points; these are solvable before work starts.",
+          signal: "risk",
+          insightLabel: "Risk Control",
+          insight: "Projects with early hold-point governance typically avoid the most expensive finish-stage corrections.",
+          action: "Close every red-flag documentation and inspection item before first payment release."
+        },
+        "final-walkthrough": {
+          bottomLine: "Most expensive bathroom mistakes are process failures, not product failures; prevention is far cheaper than remediation.",
+          signal: "risk",
+          insightLabel: "Closeout Warning",
+          insight: "Verbal approvals are quickly forgotten, but their budget impact remains in final payment and warranty disputes.",
+          action: "Reject unpriced scope changes and hold final leverage until closeout documentation is complete."
+        },
+        "warranty-tracker": {
+          bottomLine: "Closeout quality determines long-term maintenance stress; organize coverage now to reduce future service friction.",
+          signal: "recommendation",
+          insightLabel: "Ownership Insight",
+          insight: "Homeowners with one centralized warranty record resolve service issues faster and with lower out-of-pocket burden.",
+          action: "Create one warranty folder today with provider contacts, model numbers, and coverage start dates."
+        },
+        "project-notes": {
+          bottomLine: "If only three decisions are remembered, make them durability-first scope control, contract clarity, and documented change discipline.",
+          signal: "recommendation",
+          insightLabel: "Execution Discipline",
+          insight: "Unassigned decisions are one of the strongest predictors of timeline slippage and coordination errors.",
+          action: "Assign an owner and due date to every unresolved item before kickoff."
+        },
+        "protect-before-sign": {
+          bottomLine: "Your final cost safety depends more on contract controls than on the initial bid total.",
+          signal: "risk",
+          insightLabel: "Protection Priority",
+          insight: "The highest-probability budget failures in bathroom remodels are allowance drift, weak change-order controls, and unchecked close-in work.",
+          action: "Do not release a major payment until scope, allowances, permit responsibility, and change-order rules are signed and inspection-ready."
+        },
+        "next-steps": {
+          bottomLine: "You are one structured decision cycle away from a high-confidence launch with controlled financial downside.",
+          signal: "recommendation",
+          insightLabel: "Launch Readiness",
+          insight: "First-week communication cadence often determines whether issues stay contained or become expensive.",
+          action: "Run one final contract-readiness meeting and close remaining risk items before mobilization."
+        }
+      };
+
+      const addConsultingFrame = () => {
+        document.querySelectorAll(".blueprint-sheet").forEach((sheet) => {
+          const id = sheet.id;
+          const insight = pageInsights[id];
+          if (!insight) {
+            return;
+          }
+
+          const header = sheet.querySelector(".blueprint-header");
+          if (header) {
+            const bottomLine = document.createElement("div");
+            bottomLine.className = `consulting-bottom-line signal-${insight.signal}`;
+            bottomLine.innerHTML = `<h3>Bottom Line</h3><p>${insight.bottomLine}</p>`;
+            header.insertAdjacentElement("afterend", bottomLine);
+          }
+
+          const question = sheet.querySelector(".homeowner-question");
+          if (question && insight.insight) {
+            const expertInsight = document.createElement("div");
+            expertInsight.className = "expert-insight";
+            const insightHeading = insight.insightLabel || "Consultant Insight";
+            expertInsight.innerHTML = `<strong>${insightHeading}:</strong> ${insight.insight}`;
+            question.insertAdjacentElement("afterend", expertInsight);
+          }
+
+          const footer = sheet.querySelector(".blueprint-sheet-footer");
+          if (!sheet.querySelector(".auto-next-step-callout")) {
+            const nextStepCallout = document.createElement("article");
+            nextStepCallout.className = "blueprint-callout auto-next-step-callout";
+            nextStepCallout.innerHTML = `<h3>Next Step</h3><p>${insight.action}</p>`;
+
+            if (footer) {
+              footer.insertAdjacentElement("beforebegin", nextStepCallout);
+            } else {
+              sheet.appendChild(nextStepCallout);
+            }
+          }
+        });
+      };
+
+      const renderBudgetMix = () => {
+        const chart = document.querySelector("#am-i-overpaying .budget-chart");
+        if (!chart) {
+          return;
+        }
+
+        const segments = [
+          { key: "budgetCategory1Percent", color: "#3f8f6b" },
+          { key: "budgetCategory2Percent", color: "#246548" },
+          { key: "budgetCategory3Percent", color: "#7fb69b" },
+        ];
+
+        const circumference = 2 * Math.PI * 44;
+        let running = 0;
+        const donutSegments = segments.map((item) => {
+          const pct = Math.max(0, Math.min(100, Number.parseFloat(fieldValues[item.key]) || 0));
+          const length = (pct / 100) * circumference;
+          const dash = `${length} ${circumference - length}`;
+          const offset = -(running / 100) * circumference;
+          running += pct;
+          return `<circle class="donut-segment" cx="60" cy="60" r="44" stroke="${item.color}" stroke-dasharray="${dash}" stroke-dashoffset="${offset}"></circle>`;
+        }).join("");
+
+        chart.classList.add("is-enhanced");
+        chart.innerHTML = `
+          <svg class="budget-chart-svg" viewBox="0 0 120 120" role="img" aria-label="Budget mix chart">
+            <circle class="donut-track" cx="60" cy="60" r="44"></circle>
+            ${donutSegments}
+            <text x="60" y="54" text-anchor="middle" class="donut-center-label">BUDGET MIX</text>
+            <text x="60" y="72" text-anchor="middle" class="donut-center-value">${fieldValues.projectCost}</text>
+          </svg>
+        `;
+      };
+
+      const buildConfidenceGauge = (value) => {
+        const clamped = Math.max(0, Math.min(100, Number.parseFloat(value) || 0));
+        const angle = -90 + (clamped / 100) * 180;
+        return `
+          <div class="confidence-meter">
+            <svg viewBox="0 0 200 120" aria-hidden="true">
+              <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#dbe6ef" stroke-width="14" />
+              <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#confidenceGradient)" stroke-width="14" stroke-dasharray="251.2" stroke-dashoffset="${251.2 - (clamped / 100) * 251.2}" />
+              <defs>
+                <linearGradient id="confidenceGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b42318"></stop>
+                  <stop offset="50%" stop-color="#d4a017"></stop>
+                  <stop offset="100%" stop-color="#2e7d32"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="100" y1="100" x2="100" y2="34" stroke="#0b2147" stroke-width="4" transform="rotate(${angle} 100 100)"></line>
+              <circle cx="100" cy="100" r="6" fill="#0b2147"></circle>
+            </svg>
+            <div class="confidence-meter-value">Confidence score ${clamped}%</div>
+          </div>
+        `;
+      };
+
+      const buildRiskGauge = () => {
+        const riskValues = [
+          Number.parseFloat(fieldValues.craftsmanshipPercent) || 0,
+          Number.parseFloat(fieldValues.systemPerformancePercent) || 0,
+          Number.parseFloat(fieldValues.documentationPercent) || 0,
+        ];
+        const riskScore = Math.round(100 - riskValues.reduce((sum, value) => sum + value, 0) / 3);
+        const clamped = Math.max(0, Math.min(100, riskScore));
+        const angle = -90 + (clamped / 100) * 180;
+
+        return `
+          <div class="risk-gauge">
+            <svg viewBox="0 0 220 130" aria-hidden="true">
+              <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#d8e4ef" stroke-width="16"></path>
+              <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#2e7d32" stroke-width="16" stroke-dasharray="84.8 282.7"></path>
+              <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#d4a017" stroke-width="16" stroke-dasharray="99 282.7" stroke-dashoffset="-84.8"></path>
+              <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#b42318" stroke-width="16" stroke-dasharray="98.9 282.7" stroke-dashoffset="-183.8"></path>
+              <line x1="110" y1="110" x2="110" y2="38" stroke="#0b2147" stroke-width="4" transform="rotate(${angle} 110 110)"></line>
+              <circle cx="110" cy="110" r="7" fill="#0b2147"></circle>
+            </svg>
+            <div class="risk-gauge-value">Current risk load ${clamped}/100</div>
+          </div>
+        `;
+      };
+
+      const buildRadarChart = (scores) => {
+        const center = 70;
+        const radius = 56;
+        const points = scores.map((score, index) => {
+          const normalized = Math.max(0, Math.min(10, score)) / 10;
+          const angle = -Math.PI / 2 + (index * 2 * Math.PI) / scores.length;
+          const x = center + Math.cos(angle) * radius * normalized;
+          const y = center + Math.sin(angle) * radius * normalized;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+
+        return `
+          <svg viewBox="0 0 140 140" aria-hidden="true">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#dbe6ef"></circle>
+            <circle cx="70" cy="70" r="42" fill="none" stroke="#dbe6ef"></circle>
+            <circle cx="70" cy="70" r="28" fill="none" stroke="#dbe6ef"></circle>
+            <polygon points="${points}" fill="rgba(63, 143, 107, 0.32)" stroke="#246548" stroke-width="2"></polygon>
+          </svg>
+        `;
+      };
+
+      const addPremiumVisuals = () => {
+        renderBudgetMix();
+
+        const overpaying = document.querySelector("#am-i-overpaying .report-section:last-child");
+        if (overpaying) {
+          const block = document.createElement("div");
+          block.className = "premium-visual-block auto-print-extra";
+          block.innerHTML = `
+            <p class="premium-visual-title">Confidence Needle</p>
+            ${buildConfidenceGauge(fieldValues.pricingConfidencePercent)}
+          `;
+          overpaying.appendChild(block);
+        }
+
+        const breakdown = document.querySelector("#cost-breakdown .report-section:last-child");
+        if (breakdown) {
+          const topRows = [
+            { name: fieldValues.topCategory1Name, cost: Number.parseFloat(fieldValues.topCategory1Cost) || 0 },
+            { name: fieldValues.topCategory2Name, cost: Number.parseFloat(fieldValues.topCategory2Cost) || 0 },
+            { name: fieldValues.topCategory3Name, cost: Number.parseFloat(fieldValues.topCategory3Cost) || 0 },
+          ];
+          const maxCost = Math.max(...topRows.map((row) => row.cost), 1);
+          const rows = topRows.map((row) => {
+            const width = Math.max(18, Math.round((row.cost / maxCost) * 100));
+            return `<div class="waterfall-step"><span style="--step-width:${width}%;" title="${row.name}"></span><strong>${formatCurrencyValue(row.cost)}</strong></div>`;
+          }).join("");
+
+          const block = document.createElement("div");
+          block.className = "premium-visual-block auto-print-extra";
+          block.innerHTML = `
+            <p class="premium-visual-title">Waterfall Impact</p>
+            <div class="waterfall-bars">${rows}</div>
+          `;
+          breakdown.appendChild(block);
+        }
+
+        const contractor = document.querySelector("#contractor-comparison .blueprint-grid-3");
+        if (contractor) {
+          const radarScores = [
+            Number.parseFloat(fieldValues.contractorAScore) || 0,
+            Number.parseFloat(fieldValues.contractorBScore) || 0,
+            Number.parseFloat(fieldValues.contractorCScore) || 0,
+          ];
+          const block = document.createElement("article");
+          block.className = "score-card";
+          block.innerHTML = `
+            <h4>Fit Radar</h4>
+            <div class="radar-card" aria-hidden="true">${buildRadarChart(radarScores)}</div>
+            <p>Comparison of contractor strength across scope control, transparency, and execution confidence.</p>
+          `;
+          contractor.appendChild(block);
+        }
+
+        const risk = document.querySelector("#project-checklist .report-section:last-child");
+        if (risk) {
+          const block = document.createElement("div");
+          block.className = "premium-visual-block auto-print-extra";
+          block.innerHTML = `
+            <p class="premium-visual-title">Risk Gauge</p>
+            ${buildRiskGauge()}
+          `;
+          risk.appendChild(block);
+        }
+      };
+
+      const addPageLogos = () => {
+        const coverLogo = document.querySelector("#cover-page .brand-logo");
+        const logoSrc = coverLogo ? coverLogo.getAttribute("src") : "";
+        if (!logoSrc) {
+          return;
+        }
+
+        document.querySelectorAll(".blueprint-sheet .blueprint-header").forEach((header) => {
+          if (header.closest("#cover-page")) {
+            return;
+          }
+
+          const meta = header.querySelector(".blueprint-meta");
+          if (!meta || meta.querySelector(".header-page-logo")) {
+            return;
+          }
+
+          const logo = document.createElement("img");
+          logo.className = "header-page-logo";
+          logo.src = logoSrc;
+          logo.alt = "Advistra";
+          logo.onerror = function onLogoError() {
+            this.style.display = "none";
+          };
+
+          meta.insertAdjacentElement("afterbegin", logo);
+        });
+      };
+
+      const markPrintRedundantSections = () => {
+        const redundantHeadings = new Set([
+          "Memorable takeaway",
+          "Action step",
+          "Owner action",
+          "Selection guidance",
+          "Executive recommendation",
+          "Consultant recommendation",
+          "My advisor recommendation",
+          "Launch readiness confirmation",
+          "Protect quality first",
+          "Meeting objective",
+        ]);
+
+        document.querySelectorAll(".blueprint-callout h3").forEach((heading) => {
+          const label = String(heading.textContent || "").trim();
+          if (redundantHeadings.has(label)) {
+            const callout = heading.closest(".blueprint-callout");
+            if (callout) {
+              callout.classList.add("print-redundant");
+            }
+          }
+        });
+      };
+
+      const applyDashboardComponents = () => {
+        document.querySelectorAll(".cover-insight-card, .summary-card, .score-card, .report-section, .blueprint-callout").forEach((element) => {
+          element.classList.add("report-card");
+        });
+
+        document.querySelectorAll(".summary-card, .score-card, .cover-insight-card").forEach((element) => {
+          element.classList.add("metric-card");
+        });
+
+        document.querySelectorAll(".report-section, .blueprint-callout").forEach((element) => {
+          element.classList.add("section-card");
+        });
+
+        document.querySelectorAll(".sheet-cover-block").forEach((element) => {
+          element.classList.add("hero-card");
+        });
+
+        document.querySelectorAll(".cover-insight-grid").forEach((element) => {
+          element.classList.add("metric-grid");
+        });
+
+        document.querySelectorAll(".blueprint-table-wrap").forEach((element) => {
+          element.classList.add("table-section");
+        });
+
+        document.querySelectorAll(".blueprint-table").forEach((table) => {
+          const container = table.closest(".report-section, .blueprint-callout, .premium-visual-block");
+          if (container) {
+            container.classList.add("table-section");
+          }
+        });
+
+        document.querySelectorAll(".pill").forEach((element) => {
+          const text = String(element.textContent || "").toLowerCase();
+          if (text.includes("high") || text.includes("risk")) {
+            element.classList.add("risk-badge", "risk-badge--danger");
+          } else if (text.includes("medium") || text.includes("moderate") || text.includes("caution")) {
+            element.classList.add("risk-badge", "risk-badge--warning");
+          } else if (text.includes("low") || text.includes("safe") || text.includes("ready")) {
+            element.classList.add("risk-badge", "risk-badge--success");
+          }
+        });
+      };
+
+      const tokenPattern = /\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g;
+      const replaceTemplateTokens = (text) => String(text || "").replace(tokenPattern, (match, key) => {
+        if (typeof fieldValues[key] === "string") {
+          return fieldValues[key];
+        }
+
+        if (typeof blockValues[key] === "string") {
+          const temp = document.createElement("div");
+          temp.innerHTML = blockValues[key];
+          return (temp.textContent || "").trim().replace(/\s+/g, " ");
+        }
+
+        return match;
+      });
+
+      document.querySelectorAll("[data-width-field]").forEach((element) => {
+        const key = element.getAttribute("data-width-field");
+        const raw = fieldValues[key];
+        const numeric = Number.parseFloat(String(raw || "").replace(/[^0-9.]/g, ""));
+        if (Number.isFinite(numeric)) {
+          const clamped = Math.max(0, Math.min(100, numeric));
+          element.style.width = `${clamped}%`;
+        }
+      });
+
+      document.querySelectorAll("[data-field]").forEach((element) => {
+        const key = element.getAttribute("data-field");
+        if (!key || element.hasAttribute("data-width-field")) {
+          return;
+        }
+
+        const blockValue = blockValues[key];
+        const fieldValue = fieldValues[key];
+
+        if (typeof blockValue === "string" && (element.classList.contains("dynamic-block") || ["UL", "OL", "TBODY", "DIV"].includes(element.tagName))) {
+          element.innerHTML = blockValue;
+          return;
+        }
+
+        if (typeof fieldValue === "string") {
+          element.textContent = fieldValue;
+        }
+      });
+
+      document.querySelectorAll(".dynamic-field, .dynamic-block").forEach((element) => {
+        if (element.hasAttribute("data-field") || element.childElementCount > 0) {
+          return;
+        }
+
+        const originalText = element.textContent || "";
+        const updatedText = replaceTemplateTokens(originalText);
+        if (updatedText !== originalText) {
+          element.textContent = updatedText;
+        }
+      });
+
+      addConsultingFrame();
+      addPremiumVisuals();
+      addPageLogos();
+      markPrintRedundantSections();
+      applyDashboardComponents();
+      applyContractorScorecardState();
+    })();
+  </script>
+</body>
+</html>
+

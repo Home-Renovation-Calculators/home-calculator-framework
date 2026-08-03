@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Remodel Blueprint Preview | Bathroom Remodel Estimator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .preview-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px;
+      display: grid;
+      gap: var(--space-lg, 24px);
+    }
+
+    .preview-hero {
+      display: grid;
+      gap: 16px;
+    }
+
+    .preview-hero h1 {
+      margin: 0;
+      font-size: var(--font-size-heading-xl, clamp(2rem, 4vw, 2.9rem));
+      line-height: var(--line-height-heading-xl, 1.08);
+      color: #0b2147;
+      max-width: 16ch;
+    }
+
+    .preview-hero p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-body, 1.6);
+      max-width: 62ch;
+    }
+
+    .preview-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .preview-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.56rem 0.84rem;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-cards);
+      font-size: 0.86rem;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+
+    .preview-badge.is-highlight {
+      border-color: rgba(63, 143, 107, 0.3);
+      background: rgba(63, 143, 107, 0.1);
+      color: var(--color-primary);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .preview-card {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .preview-card h3 {
+      margin: 0;
+      font-size: var(--font-size-heading-md, 1.02rem);
+      line-height: var(--line-height-heading-md, 1.3);
+      color: #112440;
+    }
+
+    .preview-card p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-small, 1.45);
+      font-size: 0.9rem;
+    }
+
+    .preview-mini-label {
+      margin: 0;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .section-proof-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .preview-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-panel h2 {
+      margin: 0;
+      font-size: var(--font-size-heading-lg, 1.42rem);
+      line-height: var(--line-height-heading-lg, 1.2);
+      color: #112440;
+    }
+
+    .preview-panel p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-body, 1.6);
+    }
+
+    .sample-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sample-sheet {
+      background: linear-gradient(150deg, #ffffff 0%, #f6f9f7 100%);
+      display: grid;
+      gap: 10px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sample-sheet::after {
+      content: "Premium content preview";
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 0.2rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(63, 143, 107, 0.14);
+      color: var(--color-primary);
+      border: 1px solid rgba(63, 143, 107, 0.28);
+      font-weight: 700;
+    }
+
+    .sample-topline {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .sample-title {
+      margin: 0;
+      font-size: 1rem;
+      color: #142742;
+    }
+
+    .sample-bars {
+      display: grid;
+      gap: 6px;
+    }
+
+    .sample-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .sample-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--color-primary), #255f45);
+    }
+
+    .sample-bar.warning > span {
+      background: linear-gradient(90deg, #b48720, #d4a017);
+    }
+
+    .sample-list {
+      margin: 0;
+      padding-left: 1rem;
+      color: var(--color-text-secondary);
+      display: grid;
+      gap: 5px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .sample-chart {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: conic-gradient(
+        #3f8f6b 0 40%,
+        #2f6e53 40% 62%,
+        #8bbca6 62% 80%,
+        #d4a017 80% 90%,
+        #64748b 90% 100%
+      );
+      border: 8px solid #ffffff;
+      box-shadow: inset 0 0 0 1px var(--color-border);
+      position: relative;
+    }
+
+    .sample-chart::after {
+      content: "Budget";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      display: grid;
+      place-items: center;
+      color: var(--color-text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .preview-footer-cta {
+      background: rgba(63, 143, 107, 0.1);
+      display: grid;
+      gap: 10px;
+    }
+
+    .preview-footer-cta h2 {
+      margin: 0;
+      font-size: var(--font-size-heading-lg, 1.25rem);
+      line-height: var(--line-height-heading-lg, 1.2);
+      color: var(--color-primary);
+    }
+
+    .preview-footer-cta p {
+      margin: 0;
+      color: var(--color-text);
+      line-height: var(--line-height-body, 1.6);
+    }
+
+    .excerpt-panel {
+      background: linear-gradient(150deg, #ffffff 0%, #f7faf8 100%);
+      display: grid;
+      gap: 14px;
+    }
+
+    .excerpt-panel h2 {
+      margin: 0;
+      font-size: var(--font-size-heading-lg, 1.38rem);
+      line-height: var(--line-height-heading-lg, 1.2);
+      color: #112440;
+    }
+
+    .excerpt-panel p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-body, 1.6);
+    }
+
+    .excerpt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .excerpt-card {
+      background: #ffffff;
+      display: grid;
+      gap: 8px;
+    }
+
+    .excerpt-card h3 {
+      margin: 0;
+      font-size: var(--font-size-heading-md, 0.98rem);
+      line-height: var(--line-height-heading-md, 1.3);
+      color: #152a48;
+    }
+
+    .excerpt-label {
+      margin: 0;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .excerpt-list {
+      margin: 0;
+      padding-left: 1rem;
+      color: var(--color-text-secondary);
+      font-size: 0.84rem;
+      line-height: 1.46;
+      display: grid;
+      gap: 5px;
+    }
+
+    .locked-panel {
+      background: linear-gradient(150deg, rgba(248, 250, 249, 0.92), rgba(238, 243, 240, 0.98));
+      display: grid;
+      gap: 14px;
+    }
+
+    .locked-panel h2 {
+      margin: 0;
+      font-size: var(--font-size-heading-lg, 1.34rem);
+      line-height: var(--line-height-heading-lg, 1.2);
+      color: #12233f;
+    }
+
+    .locked-panel p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: var(--line-height-body, 1.6);
+    }
+
+    .locked-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .locked-tile {
+      position: relative;
+      min-height: 122px;
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(100, 116, 139, 0.06) 0,
+          rgba(100, 116, 139, 0.06) 8px,
+          rgba(255, 255, 255, 0.8) 8px,
+          rgba(255, 255, 255, 0.8) 16px
+        );
+      filter: grayscale(0.55);
+    }
+
+    .locked-tile h3 {
+      margin: 0;
+      color: #23344f;
+      font-size: 0.94rem;
+      line-height: 1.35;
+    }
+
+    .locked-tile p {
+      margin: 0;
+      color: #5f6f84;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .locked-badge {
+      display: inline-flex;
+      width: fit-content;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(34, 85, 63, 0.36);
+      background: rgba(63, 143, 107, 0.16);
+      color: #1c4f39;
+      border-radius: 999px;
+      padding: 0.22rem 0.48rem;
+    }
+
+    .preview-hero.hero-card,
+    .preview-panel.section-card,
+    .excerpt-panel.section-card,
+    .locked-panel.section-card,
+    .preview-footer-cta.section-card {
+      padding: var(--space-lg, 24px);
+    }
+
+    .sample-sheet.metric-card,
+    .preview-card.metric-card,
+    .excerpt-card.metric-card,
+    .locked-tile.metric-card {
+      padding: var(--card-padding, 16px);
+      border-radius: var(--card-radius, 16px);
+    }
+
+    .locked-tile.metric-card {
+      border-style: dashed;
+      border-color: rgba(100, 116, 139, 0.46);
+    }
+
+    @media (max-width: 980px) {
+      .preview-grid,
+      .sample-sheet-grid,
+      .excerpt-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .locked-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .preview-shell {
+        padding: 18px 14px 26px;
+      }
+
+      .locked-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="site-header" data-site-navigation></header>
+
+    <section class="preview-hero hero-card">
+      <p class="eyebrow">Preview</p>
+      <h1>See What Is Inside the Bathroom Remodel Blueprint</h1>
+      <p>This preview shows the style, structure, and decision-support tools included in the full premium report. It does not include the full 14-page report content.</p>
+      <div class="preview-badge-row">
+        <span class="preview-badge is-highlight">14-page consultant-style format</span>
+        <span class="preview-badge">Print and PDF ready</span>
+        <span class="preview-badge">Homeowner decision-focused</span>
+      </div>
+      <div class="preview-cta-row">
+        <a class="btn btn-primary" href="./buy-bathroom-blueprint.html">Buy for $29</a>
+        <a class="btn btn-secondary" href="./premium-login.html">Already purchased? Sign in</a>
+      </div>
+    </section>
+
+    <section class="preview-grid">
+      <article class="preview-card metric-card">
+        <p class="preview-mini-label">Budget Intelligence</p>
+        <h3>Range analysis and allocation visuals</h3>
+        <p>Understand low, target, and high budget scenarios with clear cost distribution graphics and category-weight bars.</p>
+      </article>
+      <article class="preview-card metric-card">
+        <p class="preview-mini-label">Execution Planning</p>
+        <h3>Timeline and milestone controls</h3>
+        <p>Use week-by-week schedule mapping, milestone gates, and risk buffers to reduce delays before work begins.</p>
+      </article>
+      <article class="preview-card metric-card">
+        <p class="preview-mini-label">Contractor Decision Support</p>
+        <h3>Side-by-side comparison framework</h3>
+        <p>Compare bids beyond total price by evaluating scope clarity, allowances, warranty quality, and communication plans.</p>
+      </article>
+    </section>
+
+    <section class="preview-panel section-card">
+      <h2>Sample Report Views</h2>
+      <p>These examples represent the visual style and planning depth included in the premium report.</p>
+
+      <div class="sample-sheet-grid">
+        <article class="sample-sheet metric-card">
+          <p class="sample-topline">Sample Page</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3 class="sample-title">Estimated Budget Snapshot</h3>
+          <div class="sample-chart" aria-hidden="true"></div>
+          <div class="sample-bars" aria-hidden="true">
+            <div class="sample-bar"><span style="width: 74%"></span></div>
+            <div class="sample-bar"><span style="width: 61%"></span></div>
+            <div class="sample-bar warning"><span style="width: 43%"></span></div>
+          </div>
+        </article>
+
+        <article class="sample-sheet metric-card">
+          <p class="sample-topline">Sample Page</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3 class="sample-title">Biggest Cost Drivers</h3>
+          <ul class="sample-list">
+            <li>Waterproofing detail depth and inspection sequence</li>
+            <li>Vanity footprint plus plumbing alignment choices</li>
+            <li>Glass package thickness and hardware finish</li>
+            <li>Late fixture substitutions and lead-time shifts</li>
+          </ul>
+        </article>
+
+        <article class="sample-sheet metric-card">
+          <p class="sample-topline">Sample Page</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3 class="sample-title">If This Were My House...</h3>
+          <ul class="sample-list">
+            <li>Week 1-2: Scope lock and bid review</li>
+            <li>Week 3: Material decisions and permit filing</li>
+            <li>Week 4-7: Construction and finish installation</li>
+            <li>Week 8-9: Punch list and closeout checks</li>
+          </ul>
+        </article>
+
+        <article class="sample-sheet metric-card">
+          <p class="sample-topline">Sample Page</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3 class="sample-title">Contractor Scorecard</h3>
+          <ul class="sample-list">
+            <li>Compare warranty terms and allowance accuracy</li>
+            <li>Score communication cadence and reporting quality</li>
+            <li>Flag gaps in waterproofing and closeout scope</li>
+            <li>Select based on value clarity, not price alone</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="excerpt-panel section-card">
+      <h2>Actual Sample Content from the Blueprint</h2>
+      <p>These excerpts use actual section names and report language from the premium blueprint template.</p>
+
+      <div class="excerpt-grid">
+        <article class="excerpt-card metric-card">
+          <p class="excerpt-label">Cost Breakdown</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Homeowner question used in report</h3>
+          <ul class="excerpt-list">
+            <li>Where exactly is our remodel budget going, and which line items deserve extra scrutiny?</li>
+            <li>Category intensity is presented so homeowners can see what is consuming budget share.</li>
+            <li>The page ends with an explicit action step tied to the category profile.</li>
+          </ul>
+        </article>
+
+        <article class="excerpt-card metric-card">
+          <p class="excerpt-label">Contractor Negotiation Guide</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Homeowner question used in report</h3>
+          <ul class="excerpt-list">
+            <li>What should we ask before signing, what answers indicate a reliable contractor, and what responses should trigger caution?</li>
+            <li>The page includes negotiation readiness and meeting objective guidance.</li>
+            <li>Allowance schedule, warranty terms, and change-order process are emphasized before deposit release.</li>
+          </ul>
+        </article>
+
+        <article class="excerpt-card metric-card">
+          <p class="excerpt-label">Risk Heat Map</p>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Homeowner question used in report</h3>
+          <ul class="excerpt-list">
+            <li>Which risks are acceptable, which require mitigation now, and which could cost thousands if ignored?</li>
+            <li>Risks are separated into low, medium, and high categories with control guidance.</li>
+            <li>A risk meter and action step are included to prioritize decisions before construction.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="locked-panel section-card" aria-label="Locked premium blueprint sections">
+      <h2>Additional Real Report Sections</h2>
+      <p>These are exact section titles from the premium blueprint that are fully unlocked after purchase.</p>
+
+      <div class="locked-grid">
+        <article class="locked-tile metric-card">
+          <span class="locked-badge">Purchase to Unlock</span>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Am I Overpaying?</h3>
+          <p>Pricing snapshot, confidence profile, and overpaying risk guidance.</p>
+        </article>
+
+        <article class="locked-tile metric-card">
+          <span class="locked-badge">Purchase to Unlock</span>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Savings Opportunities</h3>
+          <p>Savings scorecard and quality-protection recommendations.</p>
+        </article>
+
+        <article class="locked-tile metric-card">
+          <span class="locked-badge">Purchase to Unlock</span>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Five Expensive Mistakes With This Remodel</h3>
+          <p>Mistake risk profile with prevention strategy guidance.</p>
+        </article>
+
+        <article class="locked-tile metric-card">
+          <span class="locked-badge">Purchase to Unlock</span>
+          <span class="section-proof-badge risk-badge risk-badge--success">Section from full report</span>
+          <h3>Protection Plan and Closeout</h3>
+          <p>Warranty tracking, documentation completeness, and owner actions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="preview-footer-cta section-card">
+      <h2>Ready to unlock the full report?</h2>
+      <p>Get full access to the complete 14-page Bathroom Remodel Blueprint, including all planning tools, detailed sections, and printable pages.</p>
+      <div class="preview-cta-row">
+        <a class="btn btn-primary" href="./buy-bathroom-blueprint.html">Purchase Blueprint</a>
+        <a class="btn btn-secondary" href="bathroom-remodel.html">Back to Bathroom Hub</a>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="app/components/site-navigation.js"></script>
+</body>
+</html>
