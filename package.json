@@ -1,0 +1,15 @@
+{
+  "name": "homeestimateiq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HomeEstimateIQ static site with Stripe purchase-gated premium reports",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "stripe": "^16.9.0"
+  }
+}
