@@ -147,36 +147,49 @@ async function recoverPurchaseFromStripe(email, productKey) {
   const normalized = normalizeEmail(email);
   if (!normalized) return null;
 
-  const customers = await stripe.customers.list({ email: normalized, limit: 5 });
-  if (!customers?.data?.length) return null;
+  const trySession = (session, fallbackCustomerId = null) => {
+    if (!session) return null;
 
-  for (const customer of customers.data) {
-    const sessions = await stripe.checkout.sessions.list({ customer: customer.id, limit: 25 });
-    for (const session of sessions.data || []) {
-      if (session.status !== "complete" && session.payment_status !== "paid") {
-        continue;
-      }
-
-      const sessionProductKey = session.metadata?.productKey || productKey;
-      if (sessionProductKey !== productKey) {
-        continue;
-      }
-
-      const sessionEmail = normalizeEmail(session.customer_details?.email || session.customer_email || normalized);
-      if (sessionEmail !== normalized) {
-        continue;
-      }
-
-      return upsertPurchase({
-        email: normalized,
-        productKey,
-        stripeSessionId: session.id,
-        stripeCustomerId: session.customer || customer.id || null,
-        stripePaymentIntentId: session.payment_intent || null,
-        amountTotal: session.amount_total || null,
-        currency: session.currency || null
-      });
+    if (session.status !== "complete" && session.payment_status !== "paid") {
+      return null;
     }
+
+    const sessionProductKey = session.metadata?.productKey || productKey;
+    if (sessionProductKey !== productKey) {
+      return null;
+    }
+
+    const sessionEmail = normalizeEmail(session.customer_details?.email || session.customer_email || "");
+    if (sessionEmail !== normalized) {
+      return null;
+    }
+
+    return upsertPurchase({
+      email: normalized,
+      productKey,
+      stripeSessionId: session.id,
+      stripeCustomerId: session.customer || fallbackCustomerId || null,
+      stripePaymentIntentId: session.payment_intent || null,
+      amountTotal: session.amount_total || null,
+      currency: session.currency || null
+    });
+  };
+
+  const customers = await stripe.customers.list({ email: normalized, limit: 10 });
+  for (const customer of customers?.data || []) {
+    const sessions = await stripe.checkout.sessions.list({ customer: customer.id, limit: 50 });
+    for (const session of sessions.data || []) {
+      const recovered = trySession(session, customer.id);
+      if (recovered) return recovered;
+    }
+  }
+
+  // Some purchases come from payment links and may not have a persisted customer.
+  // Scan a broader set of recent sessions and match by email + product metadata.
+  const recentSessions = await stripe.checkout.sessions.list({ limit: 100 });
+  for (const session of recentSessions.data || []) {
+    const recovered = trySession(session, null);
+    if (recovered) return recovered;
   }
 
   return null;
