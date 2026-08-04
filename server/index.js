@@ -141,6 +141,47 @@ function upsertPurchase({
   return purchase;
 }
 
+async function recoverPurchaseFromStripe(email, productKey) {
+  if (!stripe) return null;
+
+  const normalized = normalizeEmail(email);
+  if (!normalized) return null;
+
+  const customers = await stripe.customers.list({ email: normalized, limit: 5 });
+  if (!customers?.data?.length) return null;
+
+  for (const customer of customers.data) {
+    const sessions = await stripe.checkout.sessions.list({ customer: customer.id, limit: 25 });
+    for (const session of sessions.data || []) {
+      if (session.status !== "complete" && session.payment_status !== "paid") {
+        continue;
+      }
+
+      const sessionProductKey = session.metadata?.productKey || productKey;
+      if (sessionProductKey !== productKey) {
+        continue;
+      }
+
+      const sessionEmail = normalizeEmail(session.customer_details?.email || session.customer_email || normalized);
+      if (sessionEmail !== normalized) {
+        continue;
+      }
+
+      return upsertPurchase({
+        email: normalized,
+        productKey,
+        stripeSessionId: session.id,
+        stripeCustomerId: session.customer || customer.id || null,
+        stripePaymentIntentId: session.payment_intent || null,
+        amountTotal: session.amount_total || null,
+        currency: session.currency || null
+      });
+    }
+  }
+
+  return null;
+}
+
 app.use(express.static(PROJECT_ROOT));
 
 // Public checkout page
@@ -317,7 +358,7 @@ app.get("/premium/login", (_req, res) => {
   return res.sendFile(path.join(PROJECT_ROOT, "premium-login.html"));
 });
 
-app.post("/api/premium/login", (req, res) => {
+app.post("/api/premium/login", async (req, res) => {
   const email = normalizeEmail(req.body?.email);
   const productKey = String(req.body?.productKey || "bathroom_blueprint").trim();
 
@@ -326,9 +367,17 @@ app.post("/api/premium/login", (req, res) => {
   }
 
   const store = readEntitlements();
-  const purchase = store.purchases.find(
+  let purchase = store.purchases.find(
     (p) => p.email === email && p.productKey === productKey && p.status === "active"
   );
+
+  if (!purchase) {
+    try {
+      purchase = await recoverPurchaseFromStripe(email, productKey);
+    } catch (error) {
+      console.error("[premium.login.recover]", error);
+    }
+  }
 
   if (!purchase) {
     return res.status(404).json({
